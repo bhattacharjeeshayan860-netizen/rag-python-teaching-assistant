@@ -1,0 +1,175 @@
+{
+    "video_title": "Exercise 1 Calculator using Python (Solution)",
+    "video_number": "8",
+    "chunks": [
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 0.0,
+            "end": 26.6,
+            "text": "I am feeling good after seeing your enthusiasm in 100 days of code and in today's video, I will give shoutout to all of you who have solved our exercise 1 and then I will tell you the solution let's go on the computer screen and let's get started Music So I have come inside my computer screen"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 26.6,
+            "end": 53.2,
+            "text": "and as you can see I am going to open its solution's wrapper which I have made So I have come to my wrapper 0 to hero day 8 we will see the solution in this but along with the solution we are going to see what all people have done in day 7 and in day 7 where is my day 7's wrapper I will open it"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 53.2,
+            "end": 79.2,
+            "text": "and I am going to give shoutout to all of you so whoever posted their comment and most importantly they posted the solution so I will click on the cover page and see all these people oh my god they are posting so fast we need this tempo we will be in a rush in 100 days of code 20 seconds ago 23 seconds ago I want us to be in a rush in this 100 days of code series"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 79.2,
+            "end": 104.2,
+            "text": "that we will be in a rush so here you can see what we talked about that we need to make a calculator yes I know I have told you some things like what is data type we talked about all these things but this exercise was very simple and I got comments and I had said in the video that I will get comments that why are you making it so easy some people are starting programming"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 104.2,
+            "end": 130.2,
+            "text": "give me 5 to 6 days time and see where I will take the level and I will ensure that everyone understands whatever I am teaching here so here we need to add addition, subtraction, multiplication and division I didn't say modulo I didn't say flow division you can add if you want but here I am simply saying a is equal to 56 and b is equal to 7 or 3 and see what I am going to do here I will make it easy"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 130.2,
+            "end": 156.2,
+            "text": "so that I can verify my calculation the value of and I will write 50 so I will write 50 in a comma or I will write a and then I will write plus then I will write value b 3 is and then I will write plus basically I am adding it"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 156.2,
+            "end": 182.2,
+            "text": "I will add a comma by doing this the value of which is a string then this is a string then this is a number then I will add a comma then another string will be printed I will print a plus b here and as you can see as I run it the output will come so I can do this which I have done here"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 182.2,
+            "end": 208.2,
+            "text": "a plus b I can do the same with other operations now I don't need to add space automatically a space comes when we print a comma this print and this print come together now I simply need to replicate this plus down arrow is the shortcut of the VSCode line gets replicated not line alt plus shift plus down arrow I am not doing any magic"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 208.2,
+            "end": 234.2,
+            "text": "and whatever magic I am doing you can do it too not only in this series but in your life whatever I am doing you can do it too and if someone is doing it you can do it too if someone says you can't do it then he is lying to you you can do it so this is the value of a plus b now you can see 50 plus 3 now I don't know what to do"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 234.2,
+            "end": 260.2,
+            "text": "I am pressing alt shift and clicking on it ok I am clicking on it something like this I will click on alt and I will get multiple cursor and I can edit in all of them you can see how amazing this is this is also a shortcut of VSCode now you can see all the shortcuts of VSCode are available in the raplet I am using the raplet so that things get easy"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 260.2,
+            "end": 286.2,
+            "text": "here you can see the value of 50 plus 3 50 minus 3 50 multiplied by 3 and 50 divided by 3 and that's about it this is the solution to our first exercise now I will come to exercise no.1 we need a reload let me see who is giving the solution 4 seconds ago Taha Pasha has given the solution Ashitosh Zalte has given the solution 4 seconds ago"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 286.2,
+            "end": 312.2,
+            "text": "I hope I pronounced your name right if I pronounce someone's name wrong then please forgive me otherwise I will get comments like oh love you, love you too bro now I am going to load more comments I know I won't be able to reach the bottom but it would be unfair if I don't so I am loading more comments what is going on bro I have opened someone's profile so I am going to take my time"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 312.2,
+            "end": 338.2,
+            "text": "and take my time oops, I will scroll all the way down give me some time so I have scrolled I took some time now look here, I am going to see some rapels I am opening these rapels I was not able to find the link I uploaded this on day6 I was not able to find the link I think I can find the link click on it, you will find the link now here calculator"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 338.2,
+            "end": 364.2,
+            "text": "give shoutout to all of them with full tempo by the way in case you are in a hurry and want to move to the next topic you can leave this video because shoutout is going on so I will give shoutout to Kunal Panchal try to as soon as you click on run your rapel will run now I can see files but your rapel is not running"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 364.2,
+            "end": 390.2,
+            "text": "so make sure your rapel is running by clicking run button and well you did it really quick yes you did it really quick Kunal Panchal let me see your code so here your rapel is running 6, then 9 now don't use all of these you used the files disqualified man, just kidding but actually disqualified I am kidding it doesn't matter"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 390.2,
+            "end": 416.2,
+            "text": "but it is disqualified if you are using something which I have not read did I say this in the first video yes your argument is that you didn't say this so it is not disqualified but in future if I have never said this then you have to use what we have done till day 7 just use knowledge use AFLs, match case use artificial intelligence"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 416.2,
+            "end": 442.2,
+            "text": "use anything everyone knows it but you have to run your rapel actually I had to choose a number from above so I choose 43 actually I gave invalid input you handled the error too 4 I will write, 5 I will write then 1 I will write, 9 I will write very good now next shoutout will be given to Suryansh Kumar Suryansh Kumar has made this rapel"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 442.2,
+            "end": 468.2,
+            "text": "and he has also got 3 comments Suryansh Kumar big thumbs up to you man that you tried out on time are you disqualified? I gave wrong operation let me see how their rapel behaves now I don't want to do error handling so no tension first number is 4 second number is 65 I am always making mistakes"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 468.2,
+            "end": 494.2,
+            "text": "I am putting second number instead of operation so your user interface should not be confusing yes see user will make mistake and blame you so remember this plus and 3 6.0 great big shoutout to Suryansh Kumar now we will give shoutout to Kirtan, Tushar Gameplex Sobin Banerjee then Omesh Goyal for trying this out"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 494.2,
+            "end": 520.2,
+            "text": "then Nirmit Mishra then 21Beit 3oo10om big shoutout what is your name? tell me in comments below OMG Piyuj Goyal what did you show? you put image in this amazing rapel Piyuj Goyal very good Piyuj Goyal first number is 4 second number is 1"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 520.2,
+            "end": 546.2,
+            "text": "amazing man big shoutout to Piyuj Goyal for attempting this rapel day 7 calculator very good I am running I am checking the code you have written the code but you used input why did you use input? why did you use input? you could have used hardcode but no problem you should have used input"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 546.2,
+            "end": 572.2,
+            "text": "very good big shoutout to Kandy Instate after this shoutout to Priyanka Garg and in upcoming videos we will see many more things and the upcoming exercises will not be easy some people were telling me that your exercises are very easy so my friends wait be patient patience is the fruit of strawberry flavor"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 572.2,
+            "end": 598.2,
+            "text": "so be patient and in upcoming videos we will increase the level and if you are watching day 70 and day 80 then you will see a different level I hope you are enjoying this course I will meet you in day 9 day 8 rapel keep practicing daily keep coming to 100 days of code and we will do great"
+        },
+        {
+            "number": "8",
+            "title": "Exercise 1 Calculator using Python (Solution)",
+            "start": 598.2,
+            "end": 622.2,
+            "text": "that's it for this video thank you so much for watching this video and I will see you next time bye"
+        }
+    ],
+    "full_text": " I am feeling good after seeing your enthusiasm in 100 days of code and in today's video, I will give shoutout to all of you who have solved our exercise 1 and then I will tell you the solution let's go on the computer screen and let's get started Music So I have come inside my computer screen and as you can see I am going to open its solution's wrapper which I have made So I have come to my wrapper 0 to hero day 8 we will see the solution in this but along with the solution we are going to see what all people have done in day 7 and in day 7 where is my day 7's wrapper I will open it and I am going to give shoutout to all of you so whoever posted their comment and most importantly they posted the solution so I will click on the cover page and see all these people oh my god they are posting so fast we need this tempo we will be in a rush in 100 days of code 20 seconds ago 23 seconds ago I want us to be in a rush in this 100 days of code series that we will be in a rush so here you can see what we talked about that we need to make a calculator yes I know I have told you some things like what is data type we talked about all these things but this exercise was very simple and I got comments and I had said in the video that I will get comments that why are you making it so easy some people are starting programming give me 5 to 6 days time and see where I will take the level and I will ensure that everyone understands whatever I am teaching here so here we need to add addition, subtraction, multiplication and division I didn't say modulo I didn't say flow division you can add if you want but here I am simply saying a is equal to 56 and b is equal to 7 or 3 and see what I am going to do here I will make it easy so that I can verify my calculation the value of and I will write 50 so I will write 50 in a comma or I will write a and then I will write plus then I will write value b 3 is and then I will write plus basically I am adding it I will add a comma by doing this the value of which is a string then this is a string then this is a number then I will add a comma then another string will be printed I will print a plus b here and as you can see as I run it the output will come so I can do this which I have done here a plus b I can do the same with other operations now I don't need to add space automatically a space comes when we print a comma this print and this print come together now I simply need to replicate this plus down arrow is the shortcut of the VSCode line gets replicated not line alt plus shift plus down arrow I am not doing any magic and whatever magic I am doing you can do it too not only in this series but in your life whatever I am doing you can do it too and if someone is doing it you can do it too if someone says you can't do it then he is lying to you you can do it so this is the value of a plus b now you can see 50 plus 3 now I don't know what to do I am pressing alt shift and clicking on it ok I am clicking on it something like this I will click on alt and I will get multiple cursor and I can edit in all of them you can see how amazing this is this is also a shortcut of VSCode now you can see all the shortcuts of VSCode are available in the raplet I am using the raplet so that things get easy here you can see the value of 50 plus 3 50 minus 3 50 multiplied by 3 and 50 divided by 3 and that's about it this is the solution to our first exercise now I will come to exercise no.1 we need a reload let me see who is giving the solution 4 seconds ago Taha Pasha has given the solution Ashitosh Zalte has given the solution 4 seconds ago I hope I pronounced your name right if I pronounce someone's name wrong then please forgive me otherwise I will get comments like oh love you, love you too bro now I am going to load more comments I know I won't be able to reach the bottom but it would be unfair if I don't so I am loading more comments what is going on bro I have opened someone's profile so I am going to take my time and take my time oops, I will scroll all the way down give me some time so I have scrolled I took some time now look here, I am going to see some rapels I am opening these rapels I was not able to find the link I uploaded this on day6 I was not able to find the link I think I can find the link click on it, you will find the link now here calculator give shoutout to all of them with full tempo by the way in case you are in a hurry and want to move to the next topic you can leave this video because shoutout is going on so I will give shoutout to Kunal Panchal try to as soon as you click on run your rapel will run now I can see files but your rapel is not running so make sure your rapel is running by clicking run button and well you did it really quick yes you did it really quick Kunal Panchal let me see your code so here your rapel is running 6, then 9 now don't use all of these you used the files disqualified man, just kidding but actually disqualified I am kidding it doesn't matter but it is disqualified if you are using something which I have not read did I say this in the first video yes your argument is that you didn't say this so it is not disqualified but in future if I have never said this then you have to use what we have done till day 7 just use knowledge use AFLs, match case use artificial intelligence use anything everyone knows it but you have to run your rapel actually I had to choose a number from above so I choose 43 actually I gave invalid input you handled the error too 4 I will write, 5 I will write then 1 I will write, 9 I will write very good now next shoutout will be given to Suryansh Kumar Suryansh Kumar has made this rapel and he has also got 3 comments Suryansh Kumar big thumbs up to you man that you tried out on time are you disqualified? I gave wrong operation let me see how their rapel behaves now I don't want to do error handling so no tension first number is 4 second number is 65 I am always making mistakes I am putting second number instead of operation so your user interface should not be confusing yes see user will make mistake and blame you so remember this plus and 3 6.0 great big shoutout to Suryansh Kumar now we will give shoutout to Kirtan, Tushar Gameplex Sobin Banerjee then Omesh Goyal for trying this out then Nirmit Mishra then 21Beit 3oo10om big shoutout what is your name? tell me in comments below OMG Piyuj Goyal what did you show? you put image in this amazing rapel Piyuj Goyal very good Piyuj Goyal first number is 4 second number is 1 amazing man big shoutout to Piyuj Goyal for attempting this rapel day 7 calculator very good I am running I am checking the code you have written the code but you used input why did you use input? why did you use input? you could have used hardcode but no problem you should have used input very good big shoutout to Kandy Instate after this shoutout to Priyanka Garg and in upcoming videos we will see many more things and the upcoming exercises will not be easy some people were telling me that your exercises are very easy so my friends wait be patient patience is the fruit of strawberry flavor so be patient and in upcoming videos we will increase the level and if you are watching day 70 and day 80 then you will see a different level I hope you are enjoying this course I will meet you in day 9 day 8 rapel keep practicing daily keep coming to 100 days of code and we will do great that's it for this video thank you so much for watching this video and I will see you next time bye"
+}

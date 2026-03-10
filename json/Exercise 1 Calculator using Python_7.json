@@ -1,0 +1,119 @@
+{
+    "video_title": "Exercise 1 Calculator using Python",
+    "video_number": "7",
+    "chunks": [
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 0.0,
+            "end": 27.6,
+            "text": "Today you will get to know how much you can do in this video In this video of 100 days of code, you will get an exercise And today you have to do this exercise And after that you have to give me the solution Who will do it? Do it if you have the guts Let's go to the computer screen and I will tell you what question you have to solve Music"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 27.6,
+            "end": 53.1,
+            "text": "So guys, first of all I would like to tell you about operators And why operators are important And after that I will give you an exercise So operators are a simple thing We have studied it in Mathematics Even if you are in class 5 Then you should know what is an operator If you are watching this video in 4th class then listen to what happens Addition is 15 plus 7 Combine the two numbers You took a toffee for 15 rupees You took a toffee for 7 rupees How much did the shopkeeper pay? 21 rupees No wrong answer"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 53.1,
+            "end": 80.1,
+            "text": "22 rupees Okay, you are not paying attention Listen carefully 15 plus 7 is 22 Similarly, 15 minus 7 is 9 Wrong answer is 8 Okay, so you guys keep this in mind Even if I say 9, you guys will be shocked How did this person say 9 to 15 minus 7? So what is 15 minus 7? You will say what are you teaching? It's 8 Okay, but I am just trying to tell you that All operators are in Python You know multiplication"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 80.1,
+            "end": 106.3,
+            "text": "If I write here print 5 plus 6 You guys will say what is this circus going on here? I will close this for a while You will say what circus is going on here? 5 plus 6 is 11, we know that But what if I tell you I will make this 15 So that I can also do minus You guys also do the same And I start and then divide All these results will be printed on the screen"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 106.3,
+            "end": 131.8,
+            "text": "6, 5 is 11, 15 minus 6 is 9 And then 15 multiplied by 6 is 90 And then 15 divided by 6 is 2.5 Okay, so you guys know this thing very well But a new operator Which may be new for some people That is floor division operator If I want to take 2.5 out of 2.5"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 131.8,
+            "end": 157.8,
+            "text": "Then I will use floor division operator One more operator is modulo operator And what does modulo operator do? It does simple work If I write 15 percent 6 Then it will mean If I divide 15 by 6 Or I will give you a very simple example I do 5 percent 3 If I divide by 3, then 2 will be remainder It is simple, so it gives remainder"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 157.8,
+            "end": 183.8,
+            "text": "If I divide 5 by 3, then 2 will be remainder So 2 is giving remainder here 15 divided by 6 is 2.5 But after dividing by 2, 0.5 will be finished And only 2 will be remainder 15 divided by 6 is 2.5 15 multiplied by 6 is 90 So these are all operators Which are addition, subtraction, multiplication Now exponential operator Which I have shown wrong"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 183.8,
+            "end": 209.8,
+            "text": "It is division And I will tell you what is exponential operator Print 5, I will make it star star 3 Okay, I will print it So it becomes 5 to the power 3 5 multiplied by 5 multiplied by 5 I will fix it and come back How did I write divide in exponential Now some of you are saying I made a mistake while making apple You have made a mistake Now I have written star star exponential"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 209.8,
+            "end": 235.8,
+            "text": "And I have told you all these operators Try it out 5 star star 3 means 5 multiplied by 5 multiplied by 5 3 times If I do 5 star star 4, then 5 multiplied by 5 multiplied by 5 multiplied by 5 If we multiply 5 4 times What will happen to each other It is a simple thing If I do 4 star star 4 2 multiplied by 2 multiplied by 2 multiplied by 2 4 times 2 How much will it be 16 Now I will tell you all"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 235.8,
+            "end": 261.8,
+            "text": "The exercise I have given you Before that I want to show you a simple thing That you have to run this program If you can't solve the exercise But I will not run it Neither I will explain it to you This is just for you You have to see this only when you can't solve the exercise And I know that everyone can solve the exercise It is a very simple exercise And on the next page You will see the exercise"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 261.8,
+            "end": 287.8,
+            "text": "Which is create a calculator You have to make a calculator Which is capable of Performing addition, subtraction, multiplication And division operations on two numbers On two numbers He could do all these operations You can make two numbers as variables I will not give much hint It is very simple and you have to show the output I will not give much hint Because I already know That this is a simple exercise"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 287.8,
+            "end": 313.8,
+            "text": "What is the point The point is that many people are starting from programming So give them confidence And in them The curiosity of programming Wake them up I hope you will enjoy it Now I want to tell you one more thing In the next video I am announcing this This is our video number 7 On day 8 We will solve this question"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 313.8,
+            "end": 339.8,
+            "text": "And I will give shout out to those Who will solve this I will tell you what to do You have to go to the cover page of this Rappel You will see this Rappel Here you have to Create your own Rappel Ok You have created your own Rappel It will be very simple Make sure that it is run by pressing the run button Select python and create your own Rappel And after that"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 339.8,
+            "end": 365.8,
+            "text": "You can comment on that Rappel This is the comment section In the comment section of day 7 Your Rappel should be there And you can tell me in the comment section Because what will happen I will open Rappel directly And I will be able to access your Rappel And I will give shout out to those Who will solve this quickly But don't do it wrong If you start out now Take time, there is no competition"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 365.8,
+            "end": 391.8,
+            "text": "I just want you to do it It is very important You do it first, it is not important Believe me, it is not important And you will understand it with time Competition, do it yourself Don't defeat anyone You have to win and move forward I will end this video here If you haven't accessed the playlist yet Then click on the playlists and click on the order Thank you so much for watching this video And I will see you next time"
+        },
+        {
+            "number": "7",
+            "title": "Exercise 1 Calculator using Python",
+            "start": 395.8,
+            "end": 397.8,
+            "text": "Thank you"
+        }
+    ],
+    "full_text": " Today you will get to know how much you can do in this video In this video of 100 days of code, you will get an exercise And today you have to do this exercise And after that you have to give me the solution Who will do it? Do it if you have the guts Let's go to the computer screen and I will tell you what question you have to solve Music So guys, first of all I would like to tell you about operators And why operators are important And after that I will give you an exercise So operators are a simple thing We have studied it in Mathematics Even if you are in class 5 Then you should know what is an operator If you are watching this video in 4th class then listen to what happens Addition is 15 plus 7 Combine the two numbers You took a toffee for 15 rupees You took a toffee for 7 rupees How much did the shopkeeper pay? 21 rupees No wrong answer 22 rupees Okay, you are not paying attention Listen carefully 15 plus 7 is 22 Similarly, 15 minus 7 is 9 Wrong answer is 8 Okay, so you guys keep this in mind Even if I say 9, you guys will be shocked How did this person say 9 to 15 minus 7? So what is 15 minus 7? You will say what are you teaching? It's 8 Okay, but I am just trying to tell you that All operators are in Python You know multiplication If I write here print 5 plus 6 You guys will say what is this circus going on here? I will close this for a while You will say what circus is going on here? 5 plus 6 is 11, we know that But what if I tell you I will make this 15 So that I can also do minus You guys also do the same And I start and then divide All these results will be printed on the screen 6, 5 is 11, 15 minus 6 is 9 And then 15 multiplied by 6 is 90 And then 15 divided by 6 is 2.5 Okay, so you guys know this thing very well But a new operator Which may be new for some people That is floor division operator If I want to take 2.5 out of 2.5 Then I will use floor division operator One more operator is modulo operator And what does modulo operator do? It does simple work If I write 15 percent 6 Then it will mean If I divide 15 by 6 Or I will give you a very simple example I do 5 percent 3 If I divide by 3, then 2 will be remainder It is simple, so it gives remainder If I divide 5 by 3, then 2 will be remainder So 2 is giving remainder here 15 divided by 6 is 2.5 But after dividing by 2, 0.5 will be finished And only 2 will be remainder 15 divided by 6 is 2.5 15 multiplied by 6 is 90 So these are all operators Which are addition, subtraction, multiplication Now exponential operator Which I have shown wrong It is division And I will tell you what is exponential operator Print 5, I will make it star star 3 Okay, I will print it So it becomes 5 to the power 3 5 multiplied by 5 multiplied by 5 I will fix it and come back How did I write divide in exponential Now some of you are saying I made a mistake while making apple You have made a mistake Now I have written star star exponential And I have told you all these operators Try it out 5 star star 3 means 5 multiplied by 5 multiplied by 5 3 times If I do 5 star star 4, then 5 multiplied by 5 multiplied by 5 multiplied by 5 If we multiply 5 4 times What will happen to each other It is a simple thing If I do 4 star star 4 2 multiplied by 2 multiplied by 2 multiplied by 2 4 times 2 How much will it be 16 Now I will tell you all The exercise I have given you Before that I want to show you a simple thing That you have to run this program If you can't solve the exercise But I will not run it Neither I will explain it to you This is just for you You have to see this only when you can't solve the exercise And I know that everyone can solve the exercise It is a very simple exercise And on the next page You will see the exercise Which is create a calculator You have to make a calculator Which is capable of Performing addition, subtraction, multiplication And division operations on two numbers On two numbers He could do all these operations You can make two numbers as variables I will not give much hint It is very simple and you have to show the output I will not give much hint Because I already know That this is a simple exercise What is the point The point is that many people are starting from programming So give them confidence And in them The curiosity of programming Wake them up I hope you will enjoy it Now I want to tell you one more thing In the next video I am announcing this This is our video number 7 On day 8 We will solve this question And I will give shout out to those Who will solve this I will tell you what to do You have to go to the cover page of this Rappel You will see this Rappel Here you have to Create your own Rappel Ok You have created your own Rappel It will be very simple Make sure that it is run by pressing the run button Select python and create your own Rappel And after that You can comment on that Rappel This is the comment section In the comment section of day 7 Your Rappel should be there And you can tell me in the comment section Because what will happen I will open Rappel directly And I will be able to access your Rappel And I will give shout out to those Who will solve this quickly But don't do it wrong If you start out now Take time, there is no competition I just want you to do it It is very important You do it first, it is not important Believe me, it is not important And you will understand it with time Competition, do it yourself Don't defeat anyone You have to win and move forward I will end this video here If you haven't accessed the playlist yet Then click on the playlists and click on the order Thank you so much for watching this video And I will see you next time Thank you"
+}

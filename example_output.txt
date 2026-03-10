@@ -1,0 +1,7 @@
+Ask a Question: What is a while loop?
+
+Lecture: While Loops in Python (Video 4)
+Timestamp: 02:10 - 03:05
+
+Explanation:
+A while loop repeatedly executes code while a condition remains true.

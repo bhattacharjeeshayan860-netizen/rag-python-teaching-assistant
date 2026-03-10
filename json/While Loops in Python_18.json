@@ -1,0 +1,238 @@
+{
+    "video_title": "While Loops in Python",
+    "video_number": "18",
+    "chunks": [
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 0.0,
+            "end": 26.0,
+            "text": "we have seen for loops in the last video it was fun to use for loops and we have seen how for loops make things very easy and along with for loops we have seen how we can print multiplication tables now we will see how same thing can be done in while loop and why is while loop made in language, why it is put in python programming we have introduced while loop in python programming so that the programmer's time is saved, how"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 26.0,
+            "end": 52.0,
+            "text": "let's go to the computer screen and I will tell you music music music music so now we will talk about while loop in python how can we use while loop first of all I will tell you whether you use for loop or while loop both will help you but while loop syntax is convenient for us in some cases"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 52.0,
+            "end": 78.0,
+            "text": "and sometimes for loop syntax is convenient in for loop syntax we have seen that we write for, i in range and if I write 3 and I will do print i then the simple thing is 0,1 and 2 will be printed as you all know if I do the same thing with while loop then I will make a variable then I will write while i is less than 3 and after that I will do print i"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 78.0,
+            "end": 104.0,
+            "text": "and after that I will increment the value of i let me explain what I have done ok, see what I have done I have given a condition in while loop I have asked to make i value 0 after that what I have done I have asked while i value is less than 3 till then keep printing i and in every iteration I am increasing the value of i"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 104.0,
+            "end": 130.0,
+            "text": "so once 0 will be printed then i value will be 1 then 1 will be printed i value will be 2 then 2 will be printed, i value will be 3 but as i value will increase and this loop will keep executing this condition will be checked in every iteration let me explain to you how it works i value is 0 first it will come here in line no 5 it will ask if this condition is getting satisfied"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 130.0,
+            "end": 156.0,
+            "text": "or not because if it is not getting satisfied then we will not want to execute anything inside it ok, it will execute because this condition is true 0 is less than 3 is true so the answer to this question is yes yes, condition is true print i means print 0 0 will be printed then i is equal to i plus 1 i value will be 1 it will go here again"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 156.0,
+            "end": 182.0,
+            "text": "is 1 less than 3? yes it is it will print 1 too i value will be 2 is 2 less than 3? yes it is it will print 2 i value will be 3 is 3 less than 3? no, it is not because 3 is not less than 3 so you see here i value will not be printed the execution will not be executed and it will come out of the loop"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 182.0,
+            "end": 208.0,
+            "text": "and i write done with the loop let me remove this for loop if i run it 0, 1 and 2 will work but if i make it i is less than equal to 3 you have to keep this in mind 3 is less than equal to 3 is true if 3 is less than equal to 3 then it is true because less than and equal to means either less or equal"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 208.0,
+            "end": 234.0,
+            "text": "so if i is equal to 3 then this condition is satisfied 3 is less than equal to 3 so while 3 is less than equal to 3 print will be 3 so here instead of 0, 1, 2 0, 1, 2, 3 will be printed if i put less than equal to then print will be 3 so while loop works like this ideally we don't use while loop with numbers but with complex conditions"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 234.0,
+            "end": 260.0,
+            "text": "ok as i will tell you suppose user gave an input suppose user gave an input so i will write int input i told you we enter the number some way we can take the user's input as an integer this is important as an integer while i is less than equal to 3 what you do keep taking input from user"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 260.0,
+            "end": 286.0,
+            "text": "so i will put it in loop keep taking input from user till i will increase this number keep putting small number from 38 and keep printing it so this loop is saying keep taking input from user till till i's value is less than equal to 38 so i will show you"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 286.0,
+            "end": 312.0,
+            "text": "as i will show you here if i is not defined how is it? i will take an initial value from user so before running while loop i will take value of i so i will take value of i from user suppose i told 8 now since 8 is less than equal to 38 it will ask me again and print it suppose i do 9"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 312.0,
+            "end": 338.0,
+            "text": "it will print 9 it will print 9 and ask me again suppose i write 34 it will ask me again suppose i write 38 so it will keep running these lines will keep getting executed till i's value is less than equal to 38 and the moment the value of i becomes greater than 38 means if this condition is not satisfied then"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 338.0,
+            "end": 364.0,
+            "text": "it will come out of the loop done with the loop print and it will finish the work so here if i's value is 98 then it will print 98 condition check, condition false it will print and the program is over i hope you understood this now here i have written as the name suggests while loop execute statements while the condition is true till the condition is true while loop will execute as soon as the condition becomes false"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 364.0,
+            "end": 390.0,
+            "text": "the interpreter comes out of the loop so here we have python which is executing what does the interpreter mean? which is executing our program which is controlling our program whenever i say interpreter it means that the interpreter will come out and if the condition is true it will keep running i am the interpreter, i am the control i am the program control you are understanding what i am saying now you can run this program"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 390.0,
+            "end": 416.0,
+            "text": "here i have given a simple example of a decrementing loop this is also important let me comment this this is also very important this is a decrementing while loop what is happening is the count value is 5 and the condition is saying that count should be greater than 0 so if i keep reducing the count value then the condition will be false because the count value will be 0 so this is an opposite loop"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 416.0,
+            "end": 442.0,
+            "text": "decrementing while loop first 5 minutes, then 4, 3, 2, 1 if i explain the execution the count value was 5 this condition was true because 5 is greater than 0 print count, then print is 5 count is equal to count minus count is 4 again condition will be checked while loop is in the loop 4 is greater than 0, yes 4 will print, value will be 3 3 will print, 2 will print"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 442.0,
+            "end": 468.0,
+            "text": "1 will print, so on at one time the count value will be 0 is 0 greater than 0? no, absolutely not and the program will exit out of the loop ok i hope everyone understood this here the count variable is set to 5 i have explained this which decrements after each iteration iteration means that the time it enters the loop is an iteration once it enters the loop, condition check"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 468.0,
+            "end": 494.0,
+            "text": "then iteration, then condition check so this is what iteration means depending upon the while loop condition we need to either increment or decrement the count variable depending upon the program if we make a mistake in while loop as i have done count is equal to count plus 1 this will become an infinite loop let me show you this is an infinite loop and it will print the value"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 494.0,
+            "end": 520.0,
+            "text": "do you understand? first 5, then 6, 7, 8, 9, 10 it will keep printing until i cancel it it will not stop do you understand? i have to cancel it and i will delete it and i have i have set it to infinite while loop how can i cancel it? i think i can close this console and do this"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 520.0,
+            "end": 546.0,
+            "text": "i can stop the program there was a stop option it didn't stop why? ok, it stopped i have set it to stop i will fix it i will stop it sorry, replet people i am taking so much of your compute it went to infinite loop let me tell you one thing there were many ants"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 546.0,
+            "end": 572.0,
+            "text": "on my laptop it was college time there were many ants i had set it to infinite while loop i was in java programming language but the thing was my laptop fans started moving it felt like a drone so, while loop can be useful in other things so, while loop if i run it it will print 5,4,3,2,1"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 572.0,
+            "end": 598.0,
+            "text": "now, while loop can be used with else else is used in such a way that if it didn't go in while loop, then it will go in else now, i will write print i am inside else count value is 5 let me tell you how it works it will run and finally, when this condition is false, it will print so, it is very simple"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 598.0,
+            "end": 624.0,
+            "text": "see here, how to use else with while loop you can even use the else statement with the while loop essentially, what the else statement does is as soon as the while loop condition becomes false interpreter comes out of the while loop and the else statement is executed as soon as it comes out of the while loop else will execute so, i hope you understood that whenever this condition i mean, whenever it couldn't go in while loop"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 624.0,
+            "end": 650.0,
+            "text": "because of the false condition, it will execute else it is simple now, if i count it as minus 5 what else will it execute please tell me in the comments will it work or not i hope you all guessed it now, here you see i am inside else will print so, it is very simple now, i want to tell you one more thing we have in other programming languages do while loop"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 650.0,
+            "end": 676.0,
+            "text": "it is not in python let me tell you in do while loop, it will execute at least once do while loop is made for such cases which we discussed earlier i will comment below what we did is we ran it once outside of the while loop ok if i write print i, it will be a good do while loop do while loop runs"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 676.0,
+            "end": 702.0,
+            "text": "the loop content like this one do while loop runs it irrespective of whether the condition is true or not irrespective of whether the condition is true or not now, what will happen if do while loop is here let me tell you some syntax of do while loop it doesn't work in python it is in C, java, C++ but you should know how do while loop works so, if i talk about C language"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 702.0,
+            "end": 728.0,
+            "text": "i am not teaching you C language don't think that i am teaching you C language here is condition and here is content so, loop body i should write loop body so, what happens is first of all, this thing will execute then if condition is true, it will execute it is simple, it is do while loop so, sometimes in python, a question comes emulate do while loop in python so, this thing comes"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 728.0,
+            "end": 754.0,
+            "text": "it is a question that is asked a lot so, what is do while loop? if you say that you are learning python and you don't know what do while loop is then don't think like that because if you don't know what do while loop is then how will you emulate it so, do while loop is a simple while loop which is executed at least once irrespective of whether condition is true or not once it is executed then condition will check and then it will execute condition will be true and then it will execute again"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 754.0,
+            "end": 780.0,
+            "text": "it will be false and it will come out so, this is do while loop in next video, I will tell you about break and continue statement in the meantime what you have to do is try to figure it out yourself now you will say why should I figure it out when you figure things out by yourself and then you will understand so, remember this thing in next video, I will tell you about break and continue statement and it is your duty"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 780.0,
+            "end": 806.0,
+            "text": "that you come back on day 18 and try do while loop emulation by yourself what is the meaning of emulation? you have to simply emulate do while loop ok this is one way to emulate do while loop I have written body twice if body was of 2000 lines then our code would be of 4000 lines because you write outside and inside once that is not ideal"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 806.0,
+            "end": 832.0,
+            "text": "so, this is a better way which you will follow watch next video once after that try to emulate do while loop I hope everyone understood what is while loop if you have not yet access playlist of python, then do it that's it for this video thank you so much for watching this video and I will see you next time"
+        },
+        {
+            "number": "18",
+            "title": "While Loops in Python",
+            "start": 844.0,
+            "end": 846.0,
+            "text": "bye"
+        }
+    ],
+    "full_text": " we have seen for loops in the last video it was fun to use for loops and we have seen how for loops make things very easy and along with for loops we have seen how we can print multiplication tables now we will see how same thing can be done in while loop and why is while loop made in language, why it is put in python programming we have introduced while loop in python programming so that the programmer's time is saved, how let's go to the computer screen and I will tell you music music music music so now we will talk about while loop in python how can we use while loop first of all I will tell you whether you use for loop or while loop both will help you but while loop syntax is convenient for us in some cases and sometimes for loop syntax is convenient in for loop syntax we have seen that we write for, i in range and if I write 3 and I will do print i then the simple thing is 0,1 and 2 will be printed as you all know if I do the same thing with while loop then I will make a variable then I will write while i is less than 3 and after that I will do print i and after that I will increment the value of i let me explain what I have done ok, see what I have done I have given a condition in while loop I have asked to make i value 0 after that what I have done I have asked while i value is less than 3 till then keep printing i and in every iteration I am increasing the value of i so once 0 will be printed then i value will be 1 then 1 will be printed i value will be 2 then 2 will be printed, i value will be 3 but as i value will increase and this loop will keep executing this condition will be checked in every iteration let me explain to you how it works i value is 0 first it will come here in line no 5 it will ask if this condition is getting satisfied or not because if it is not getting satisfied then we will not want to execute anything inside it ok, it will execute because this condition is true 0 is less than 3 is true so the answer to this question is yes yes, condition is true print i means print 0 0 will be printed then i is equal to i plus 1 i value will be 1 it will go here again is 1 less than 3? yes it is it will print 1 too i value will be 2 is 2 less than 3? yes it is it will print 2 i value will be 3 is 3 less than 3? no, it is not because 3 is not less than 3 so you see here i value will not be printed the execution will not be executed and it will come out of the loop and i write done with the loop let me remove this for loop if i run it 0, 1 and 2 will work but if i make it i is less than equal to 3 you have to keep this in mind 3 is less than equal to 3 is true if 3 is less than equal to 3 then it is true because less than and equal to means either less or equal so if i is equal to 3 then this condition is satisfied 3 is less than equal to 3 so while 3 is less than equal to 3 print will be 3 so here instead of 0, 1, 2 0, 1, 2, 3 will be printed if i put less than equal to then print will be 3 so while loop works like this ideally we don't use while loop with numbers but with complex conditions ok as i will tell you suppose user gave an input suppose user gave an input so i will write int input i told you we enter the number some way we can take the user's input as an integer this is important as an integer while i is less than equal to 3 what you do keep taking input from user so i will put it in loop keep taking input from user till i will increase this number keep putting small number from 38 and keep printing it so this loop is saying keep taking input from user till till i's value is less than equal to 38 so i will show you as i will show you here if i is not defined how is it? i will take an initial value from user so before running while loop i will take value of i so i will take value of i from user suppose i told 8 now since 8 is less than equal to 38 it will ask me again and print it suppose i do 9 it will print 9 it will print 9 and ask me again suppose i write 34 it will ask me again suppose i write 38 so it will keep running these lines will keep getting executed till i's value is less than equal to 38 and the moment the value of i becomes greater than 38 means if this condition is not satisfied then it will come out of the loop done with the loop print and it will finish the work so here if i's value is 98 then it will print 98 condition check, condition false it will print and the program is over i hope you understood this now here i have written as the name suggests while loop execute statements while the condition is true till the condition is true while loop will execute as soon as the condition becomes false the interpreter comes out of the loop so here we have python which is executing what does the interpreter mean? which is executing our program which is controlling our program whenever i say interpreter it means that the interpreter will come out and if the condition is true it will keep running i am the interpreter, i am the control i am the program control you are understanding what i am saying now you can run this program here i have given a simple example of a decrementing loop this is also important let me comment this this is also very important this is a decrementing while loop what is happening is the count value is 5 and the condition is saying that count should be greater than 0 so if i keep reducing the count value then the condition will be false because the count value will be 0 so this is an opposite loop decrementing while loop first 5 minutes, then 4, 3, 2, 1 if i explain the execution the count value was 5 this condition was true because 5 is greater than 0 print count, then print is 5 count is equal to count minus count is 4 again condition will be checked while loop is in the loop 4 is greater than 0, yes 4 will print, value will be 3 3 will print, 2 will print 1 will print, so on at one time the count value will be 0 is 0 greater than 0? no, absolutely not and the program will exit out of the loop ok i hope everyone understood this here the count variable is set to 5 i have explained this which decrements after each iteration iteration means that the time it enters the loop is an iteration once it enters the loop, condition check then iteration, then condition check so this is what iteration means depending upon the while loop condition we need to either increment or decrement the count variable depending upon the program if we make a mistake in while loop as i have done count is equal to count plus 1 this will become an infinite loop let me show you this is an infinite loop and it will print the value do you understand? first 5, then 6, 7, 8, 9, 10 it will keep printing until i cancel it it will not stop do you understand? i have to cancel it and i will delete it and i have i have set it to infinite while loop how can i cancel it? i think i can close this console and do this i can stop the program there was a stop option it didn't stop why? ok, it stopped i have set it to stop i will fix it i will stop it sorry, replet people i am taking so much of your compute it went to infinite loop let me tell you one thing there were many ants on my laptop it was college time there were many ants i had set it to infinite while loop i was in java programming language but the thing was my laptop fans started moving it felt like a drone so, while loop can be useful in other things so, while loop if i run it it will print 5,4,3,2,1 now, while loop can be used with else else is used in such a way that if it didn't go in while loop, then it will go in else now, i will write print i am inside else count value is 5 let me tell you how it works it will run and finally, when this condition is false, it will print so, it is very simple see here, how to use else with while loop you can even use the else statement with the while loop essentially, what the else statement does is as soon as the while loop condition becomes false interpreter comes out of the while loop and the else statement is executed as soon as it comes out of the while loop else will execute so, i hope you understood that whenever this condition i mean, whenever it couldn't go in while loop because of the false condition, it will execute else it is simple now, if i count it as minus 5 what else will it execute please tell me in the comments will it work or not i hope you all guessed it now, here you see i am inside else will print so, it is very simple now, i want to tell you one more thing we have in other programming languages do while loop it is not in python let me tell you in do while loop, it will execute at least once do while loop is made for such cases which we discussed earlier i will comment below what we did is we ran it once outside of the while loop ok if i write print i, it will be a good do while loop do while loop runs the loop content like this one do while loop runs it irrespective of whether the condition is true or not irrespective of whether the condition is true or not now, what will happen if do while loop is here let me tell you some syntax of do while loop it doesn't work in python it is in C, java, C++ but you should know how do while loop works so, if i talk about C language i am not teaching you C language don't think that i am teaching you C language here is condition and here is content so, loop body i should write loop body so, what happens is first of all, this thing will execute then if condition is true, it will execute it is simple, it is do while loop so, sometimes in python, a question comes emulate do while loop in python so, this thing comes it is a question that is asked a lot so, what is do while loop? if you say that you are learning python and you don't know what do while loop is then don't think like that because if you don't know what do while loop is then how will you emulate it so, do while loop is a simple while loop which is executed at least once irrespective of whether condition is true or not once it is executed then condition will check and then it will execute condition will be true and then it will execute again it will be false and it will come out so, this is do while loop in next video, I will tell you about break and continue statement in the meantime what you have to do is try to figure it out yourself now you will say why should I figure it out when you figure things out by yourself and then you will understand so, remember this thing in next video, I will tell you about break and continue statement and it is your duty that you come back on day 18 and try do while loop emulation by yourself what is the meaning of emulation? you have to simply emulate do while loop ok this is one way to emulate do while loop I have written body twice if body was of 2000 lines then our code would be of 4000 lines because you write outside and inside once that is not ideal so, this is a better way which you will follow watch next video once after that try to emulate do while loop I hope everyone understood what is while loop if you have not yet access playlist of python, then do it that's it for this video thank you so much for watching this video and I will see you next time bye"
+}

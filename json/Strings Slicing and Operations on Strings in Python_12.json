@@ -1,0 +1,196 @@
+{
+    "video_title": "Strings Slicing and Operations on Strings in Python",
+    "video_number": "12",
+    "chunks": [
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 0.0,
+            "end": 25.0,
+            "text": "In 100 days of code, everyone's tempo is very high and today's topic is how string slicing is done remember we had read about string we had seen how useful this data type is you guys make any project you will see string in some way or the other today I will tell you about string slicing and I will tell you about some more interesting things about string which will make playing with string easier"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 25.0,
+            "end": 50.0,
+            "text": "let's go to the computer screen and let's get started Music so today we are going to see again our old topic which was strings so first of all I will open this raffle in my strings and today we are going to see how string slicing is done"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 50.0,
+            "end": 75.0,
+            "text": "suppose we have a string named Harry and it is made up of 5 characters suppose you want to access from R to Y suppose I have given you a string with 5 names I will quickly come to my raffle and explain to you what I am talking about suppose I have a name here I will name it as"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 75.0,
+            "end": 103.0,
+            "text": "harry,shub,ham I have comma separated names I want only Harry so I can do something like this print names and after this I want to take 5 characters how will I take these 5 characters first I will specify the starting index and then I will specify the ending index I will say that I want to start with index 0"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 103.0,
+            "end": 128.0,
+            "text": "by the way, we start counting things from 1 we start counting fingers from 1,2,3,4,5 we start with 0 and we start with 1 in programming we start with 0 not with 1 because in most programming languages we start with 0 now I have started counting from 0 and I will write 6"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 128.0,
+            "end": 154.0,
+            "text": "why 6? I need 5 characters so why 6? I will write 5 so I will get 5 characters if you hover like this so this template tells you a lot but I will tell you how it works from 0 to n-1 n has 5 values"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 154.0,
+            "end": 180.0,
+            "text": "it prints you indices like it did 0,1,2,3,4 not 5, you will remember this I have written a fun tutorial for you here we can find the length of a string using length function before that I want to tell you if you want to find the length of any string like our string named names I want its length"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 180.0,
+            "end": 206.0,
+            "text": "so I will use length function and I will add a string count it 2,4,6,8,10,12 and 13 13 characters so you can find the length I have given an example we can try it out mango is a 5 letter word so if there are 5 letters then mango is a 5 letter word"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 206.0,
+            "end": 232.0,
+            "text": "so it's like this string is like an array sequence of characters we have seen this in the previous video we can access any element here I will explain slicing leave this and listen to me I have fruit is equal to mango I have printed len1 or mango len I can name anything I can name anything"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 232.0,
+            "end": 258.0,
+            "text": "I have printed so I will get 5 I want to get 2 initial characters of fruit so I will write fruit and then print fruit and I will write square bracket notation make sure you don't use parenthesis we use parenthesis for functions but for slicing we use square brackets square brackets are on your keyboard p is on the right side you can see it in your keyboard"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 258.0,
+            "end": 284.0,
+            "text": "and from 0 to 4 so I will get 4 characters I am basically saying give me 0th index 1st index, 2nd index 3rd index you won't see 4th index you won't see 4th index from 0 to 3 so I will run 0, 1, 2, 3 I will run and show you mang is its output"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 284.0,
+            "end": 310.0,
+            "text": "what will happen if I don't put 0 I can skip 0 if I don't put 0 then python will automatically put 0 here if I skip it this is a good feature of python now what will happen if I want to start from 1 so I will write from 1 to 4 so I will get a, n and g but I will write index, colon and 4"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 310.0,
+            "end": 336.0,
+            "text": "so python is so smart that it will automatically put 0 here so it will put 0 here and you will get mang again if I remove 4 here then python will put its length here length of fruit so it will put 5 so if I don't put 5 then I will get mango so if I put 5 then I will get mango"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 336.0,
+            "end": 362.0,
+            "text": "so this is how slicing works now I want to tell you one more thing about slicing negative slicing if I put minus 1 here I will put 0 here because I won't write anything and if I write minus 3 here then what will happen and I will tell you why this output is ma now why this output is ma see how python interprets this"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 362.0,
+            "end": 388.0,
+            "text": "so what do we understand here the minus 3 here len of fruit this is what python interprets length of fruit how much is len of fruit 5, we saw it is 5 len of fruit is 5 and 5 minus 3 is 2 so 0 to 2 means 0, m and then 1 so 0 index is m"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 388.0,
+            "end": 414.0,
+            "text": "first index is a so this is mA so I will tell you for your clarity if I write this or this it will be ma because python automatically puts len of fruit here what about negative slicing here if I put minus 1 here then what will happen I will write it in a new line"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 414.0,
+            "end": 440.0,
+            "text": "so that you don't get confused if I don't write anything then python automatically puts len of fruit and if I write minus 1 then what will happen then you see I will comment this so that you can know what exactly is being printed so if I do something like this and if I write minus 1 then it is 5 and nothing is printed now let's understand what this is"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 440.0,
+            "end": 466.0,
+            "text": "here I wrote len of fruit minus 3 and here I wrote only minus 1 so what will happen so python interpreter will interpret this like this python interpreter will say len of fruit is 5, so 5-1 is 4 and 5-3 is 2 so there is no sense of 4-2 however if I reverse this and write minus 3 here and write minus 1 here"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 466.0,
+            "end": 492.0,
+            "text": "then what will happen and I don't need to put len of fruit as I was telling you python automatically puts len of fruit so you will see here how is this ng, let's decode it first python will put len of fruit minus 3 which will be 5-3 is 2 so here it will be 2 and here it will be 4 so it will start from 2nd index and will go to 3rd"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 492.0,
+            "end": 518.0,
+            "text": "remember python starts from here and goes to minus 1 so 0,1,2, so n will come then 3 will also come, so g will come so ng and 4th index will be ignored including this but not including this and I want to write that including 0 but not 4 in fact I will write here also"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 518.0,
+            "end": 544.0,
+            "text": "so you don't think that this is 0 so there is no special case no, this is not a special case where I will paste here and it will be same for 1 so you can see here including 1 but not 4 so from 1 to 3 and this is index so it will start from 0 so if you will start from 0 so instead of 0, m instead of 1, a, instead of 2, n"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 544.0,
+            "end": 570.0,
+            "text": "instead of 3, g and instead of 4, o so this is how string slicing can be done all examples are given here many people explain negative slicing in different ways they say do the reverse counting and do this and that but I think the best explanation is write len of root here and that's about it now we saw how to loop through in string and you did this in the last video"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 570.0,
+            "end": 596.0,
+            "text": "and in the upcoming videos we will see the methods of string but I want you to solve a quiz for me and don't tell me in the comment section this time you can tag me on instagram by answering this quiz so let's do this exercise so what you have to do is tell me the output of this program and explain it to me I am writing a very simple program why did I write it as quick"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 596.0,
+            "end": 622.0,
+            "text": "quick quiz what you have to do is and don't cheat don't cheat, don't tell me the output it's h-a-r-r-y so if I will print nm and here I am writing from minus 2 from minus 4 to minus 2 you have to tell me what will be the print"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 622.0,
+            "end": 648.0,
+            "text": "you have to tell me from minus 4 to minus 2 what will be the print and I challenge you that you will not tag me on instagram after running don't run this so I will comment this so that you don't say that you have run this and here is the output and after that you have to do what I told you and I will not tell you"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 648.0,
+            "end": 674.0,
+            "text": "what is the length you can watch the video again but I want the right answer and this is what I am achieving and if you have explained the explanation is optional you can answer me explanation is optional you can give a quick explanation I will like it if you haven't accessed the playlist yet do it now and instagram handle code with harry"
+        },
+        {
+            "number": "12",
+            "title": "Strings Slicing and Operations on Strings in Python",
+            "start": 674.0,
+            "end": 702.0,
+            "text": "I will tell you that you can search code with harry you will find me on instagram do access the playlist or click on bookmark and save it thank you so much for watching this video and I will see you next time bye"
+        }
+    ],
+    "full_text": " In 100 days of code, everyone's tempo is very high and today's topic is how string slicing is done remember we had read about string we had seen how useful this data type is you guys make any project you will see string in some way or the other today I will tell you about string slicing and I will tell you about some more interesting things about string which will make playing with string easier let's go to the computer screen and let's get started Music so today we are going to see again our old topic which was strings so first of all I will open this raffle in my strings and today we are going to see how string slicing is done suppose we have a string named Harry and it is made up of 5 characters suppose you want to access from R to Y suppose I have given you a string with 5 names I will quickly come to my raffle and explain to you what I am talking about suppose I have a name here I will name it as harry,shub,ham I have comma separated names I want only Harry so I can do something like this print names and after this I want to take 5 characters how will I take these 5 characters first I will specify the starting index and then I will specify the ending index I will say that I want to start with index 0 by the way, we start counting things from 1 we start counting fingers from 1,2,3,4,5 we start with 0 and we start with 1 in programming we start with 0 not with 1 because in most programming languages we start with 0 now I have started counting from 0 and I will write 6 why 6? I need 5 characters so why 6? I will write 5 so I will get 5 characters if you hover like this so this template tells you a lot but I will tell you how it works from 0 to n-1 n has 5 values it prints you indices like it did 0,1,2,3,4 not 5, you will remember this I have written a fun tutorial for you here we can find the length of a string using length function before that I want to tell you if you want to find the length of any string like our string named names I want its length so I will use length function and I will add a string count it 2,4,6,8,10,12 and 13 13 characters so you can find the length I have given an example we can try it out mango is a 5 letter word so if there are 5 letters then mango is a 5 letter word so it's like this string is like an array sequence of characters we have seen this in the previous video we can access any element here I will explain slicing leave this and listen to me I have fruit is equal to mango I have printed len1 or mango len I can name anything I can name anything I have printed so I will get 5 I want to get 2 initial characters of fruit so I will write fruit and then print fruit and I will write square bracket notation make sure you don't use parenthesis we use parenthesis for functions but for slicing we use square brackets square brackets are on your keyboard p is on the right side you can see it in your keyboard and from 0 to 4 so I will get 4 characters I am basically saying give me 0th index 1st index, 2nd index 3rd index you won't see 4th index you won't see 4th index from 0 to 3 so I will run 0, 1, 2, 3 I will run and show you mang is its output what will happen if I don't put 0 I can skip 0 if I don't put 0 then python will automatically put 0 here if I skip it this is a good feature of python now what will happen if I want to start from 1 so I will write from 1 to 4 so I will get a, n and g but I will write index, colon and 4 so python is so smart that it will automatically put 0 here so it will put 0 here and you will get mang again if I remove 4 here then python will put its length here length of fruit so it will put 5 so if I don't put 5 then I will get mango so if I put 5 then I will get mango so this is how slicing works now I want to tell you one more thing about slicing negative slicing if I put minus 1 here I will put 0 here because I won't write anything and if I write minus 3 here then what will happen and I will tell you why this output is ma now why this output is ma see how python interprets this so what do we understand here the minus 3 here len of fruit this is what python interprets length of fruit how much is len of fruit 5, we saw it is 5 len of fruit is 5 and 5 minus 3 is 2 so 0 to 2 means 0, m and then 1 so 0 index is m first index is a so this is mA so I will tell you for your clarity if I write this or this it will be ma because python automatically puts len of fruit here what about negative slicing here if I put minus 1 here then what will happen I will write it in a new line so that you don't get confused if I don't write anything then python automatically puts len of fruit and if I write minus 1 then what will happen then you see I will comment this so that you can know what exactly is being printed so if I do something like this and if I write minus 1 then it is 5 and nothing is printed now let's understand what this is here I wrote len of fruit minus 3 and here I wrote only minus 1 so what will happen so python interpreter will interpret this like this python interpreter will say len of fruit is 5, so 5-1 is 4 and 5-3 is 2 so there is no sense of 4-2 however if I reverse this and write minus 3 here and write minus 1 here then what will happen and I don't need to put len of fruit as I was telling you python automatically puts len of fruit so you will see here how is this ng, let's decode it first python will put len of fruit minus 3 which will be 5-3 is 2 so here it will be 2 and here it will be 4 so it will start from 2nd index and will go to 3rd remember python starts from here and goes to minus 1 so 0,1,2, so n will come then 3 will also come, so g will come so ng and 4th index will be ignored including this but not including this and I want to write that including 0 but not 4 in fact I will write here also so you don't think that this is 0 so there is no special case no, this is not a special case where I will paste here and it will be same for 1 so you can see here including 1 but not 4 so from 1 to 3 and this is index so it will start from 0 so if you will start from 0 so instead of 0, m instead of 1, a, instead of 2, n instead of 3, g and instead of 4, o so this is how string slicing can be done all examples are given here many people explain negative slicing in different ways they say do the reverse counting and do this and that but I think the best explanation is write len of root here and that's about it now we saw how to loop through in string and you did this in the last video and in the upcoming videos we will see the methods of string but I want you to solve a quiz for me and don't tell me in the comment section this time you can tag me on instagram by answering this quiz so let's do this exercise so what you have to do is tell me the output of this program and explain it to me I am writing a very simple program why did I write it as quick quick quiz what you have to do is and don't cheat don't cheat, don't tell me the output it's h-a-r-r-y so if I will print nm and here I am writing from minus 2 from minus 4 to minus 2 you have to tell me what will be the print you have to tell me from minus 4 to minus 2 what will be the print and I challenge you that you will not tag me on instagram after running don't run this so I will comment this so that you don't say that you have run this and here is the output and after that you have to do what I told you and I will not tell you what is the length you can watch the video again but I want the right answer and this is what I am achieving and if you have explained the explanation is optional you can answer me explanation is optional you can give a quick explanation I will like it if you haven't accessed the playlist yet do it now and instagram handle code with harry I will tell you that you can search code with harry you will find me on instagram do access the playlist or click on bookmark and save it thank you so much for watching this video and I will see you next time bye"
+}

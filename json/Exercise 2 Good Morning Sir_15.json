@@ -1,0 +1,91 @@
+{
+    "video_title": "Exercise 2 Good Morning Sir",
+    "video_number": "15",
+    "chunks": [
+        {
+            "number": "15",
+            "title": "Exercise 2 Good Morning Sir",
+            "start": 0.0,
+            "end": 30.0,
+            "text": "Today we'll see again how much energy we have in this because in today's video, I'm going to give you one more exercise and in this exercise, you have to use EFL statements you will know by yourself what exactly EFL statements are used for practical use we'll use a time module let's go to the computer screen and I'll quickly show you what this exercise is Music"
+        },
+        {
+            "number": "15",
+            "title": "Exercise 2 Good Morning Sir",
+            "start": 30.0,
+            "end": 57.0,
+            "text": "So I'm inside my computer screen as you can see and the name of this exercise is Good Morning Sir yes you heard it right we have to make a python program which will greet the user with Good Morning, Good Afternoon or Good Evening depending upon the time now we are going to use the time module I have given you a link to do this exercise it's a very simple thing and some of you might think that this is cheating because what I'm going to tell you now is a big hint"
+        },
+        {
+            "number": "15",
+            "title": "Exercise 2 Good Morning Sir",
+            "start": 57.0,
+            "end": 82.0,
+            "text": "so I want you to do this exercise without this I have given you a hint I'll tell you not to watch this program don't watch this program challenge yourself that I don't want to watch this program you don't have to do this exercise first and then post the solution no, you have to get up on your own you have to be like this in the computer I have solved the exercise and I have confidence"
+        },
+        {
+            "number": "15",
+            "title": "Exercise 2 Good Morning Sir",
+            "start": 82.0,
+            "end": 109.0,
+            "text": "so you need that feeling so don't watch this program the question is you have to write a program according to the time Good Morning, Good Afternoon, Good Evening write it now pause the video here and write it and then watch what I'm saying once your rap is posted, then listen to what I said now those people who are in a little problem and they feel that we don't know the module we don't know anything about pip so for those people who don't know what it is"
+        },
+        {
+            "number": "15",
+            "title": "Exercise 2 Good Morning Sir",
+            "start": 109.0,
+            "end": 136.0,
+            "text": "they need a hint they are having a problem solving this problem so for them I'll tell you you run this sample program and the time module is built-in so we don't need pip run this sample program we imported the time module and we printed the timestamps in different ways strf time is a function that gives us hours and minutes now if you are running this program in raplet then you will be in the US time zone because your rapels are running in the US"
+        },
+        {
+            "number": "15",
+            "title": "Exercise 2 Good Morning Sir",
+            "start": 136.0,
+            "end": 162.0,
+            "text": "if you are running it in your local computer then it will give you everything according to your local computer whatever time you get to see Good Morning, Good Afternoon, Good Evening it will give you everything according to your local time if you are running it in your local computer I'll show you an example of this if I write python here or sorry python 3 because I'm in mac if I write python 3 and run this program or if I come here in VS code"
+        },
+        {
+            "number": "15",
+            "title": "Exercise 2 Good Morning Sir",
+            "start": 162.0,
+            "end": 188.0,
+            "text": "and here I'll press CTRL N and CTRL S and save it as main.py and I'll paste it by copying it from here so you guys just watch I'm using code runner extension here and what I'll have to do here I'll have to fix it a little because it says no command found python so I'll tell you how to fix it you go to settings and here you'll see"
+        },
+        {
+            "number": "15",
+            "title": "Exercise 2 Good Morning Sir",
+            "start": 188.0,
+            "end": 214.0,
+            "text": "code runner, code runner and here code runner edit settings.json so here where python is written I'll make it python 3 I'll make it python 3-u and this should do the trick I'll run it now so it's here now it's giving me my local time 11.34 now what I'm doing here"
+        },
+        {
+            "number": "15",
+            "title": "Exercise 2 Good Morning Sir",
+            "start": 214.0,
+            "end": 240.0,
+            "text": "I'm printing hour, minute and seconds in this format so instead of percentage edge, I'll get hour instead of percentage edge, I'll get minute instead of percentage edge, I'll get second this will give me only hour this will give me only minute obviously I'm using strf time and this will give me second I hope you understood this how to get minute, hour, seconds and if you want to know more then click on this link"
+        },
+        {
+            "number": "15",
+            "title": "Exercise 2 Good Morning Sir",
+            "start": 240.0,
+            "end": 266.0,
+            "text": "and you'll know more about this it's a very simple thing not a big rocket science I'm going to give you a hint after this, anyone can solve it if you want to listen listen only if you are stuck otherwise you can just listen to the raffle post that's the biggest hint that you should use int because this won't be your integer if you are doing something like greater than less than"
+        },
+        {
+            "number": "15",
+            "title": "Exercise 2 Good Morning Sir",
+            "start": 266.0,
+            "end": 292.0,
+            "text": "then greater than less than you won't be able to see with string you won't be able to do it, it will be problematic so you have to convert it into integer so you have to do it like this int off this was a big hint because it was a catch I've done int now it's showing me in integer I'll control z so that you don't get disturbed and if you haven't"
+        },
+        {
+            "number": "15",
+            "title": "Exercise 2 Good Morning Sir",
+            "start": 292.0,
+            "end": 306.0,
+            "text": "accessed this playlist yet then do it that's it for now thank you so much for watching this video and I'll see you next time BYE"
+        }
+    ],
+    "full_text": " Today we'll see again how much energy we have in this because in today's video, I'm going to give you one more exercise and in this exercise, you have to use EFL statements you will know by yourself what exactly EFL statements are used for practical use we'll use a time module let's go to the computer screen and I'll quickly show you what this exercise is Music So I'm inside my computer screen as you can see and the name of this exercise is Good Morning Sir yes you heard it right we have to make a python program which will greet the user with Good Morning, Good Afternoon or Good Evening depending upon the time now we are going to use the time module I have given you a link to do this exercise it's a very simple thing and some of you might think that this is cheating because what I'm going to tell you now is a big hint so I want you to do this exercise without this I have given you a hint I'll tell you not to watch this program don't watch this program challenge yourself that I don't want to watch this program you don't have to do this exercise first and then post the solution no, you have to get up on your own you have to be like this in the computer I have solved the exercise and I have confidence so you need that feeling so don't watch this program the question is you have to write a program according to the time Good Morning, Good Afternoon, Good Evening write it now pause the video here and write it and then watch what I'm saying once your rap is posted, then listen to what I said now those people who are in a little problem and they feel that we don't know the module we don't know anything about pip so for those people who don't know what it is they need a hint they are having a problem solving this problem so for them I'll tell you you run this sample program and the time module is built-in so we don't need pip run this sample program we imported the time module and we printed the timestamps in different ways strf time is a function that gives us hours and minutes now if you are running this program in raplet then you will be in the US time zone because your rapels are running in the US if you are running it in your local computer then it will give you everything according to your local computer whatever time you get to see Good Morning, Good Afternoon, Good Evening it will give you everything according to your local time if you are running it in your local computer I'll show you an example of this if I write python here or sorry python 3 because I'm in mac if I write python 3 and run this program or if I come here in VS code and here I'll press CTRL N and CTRL S and save it as main.py and I'll paste it by copying it from here so you guys just watch I'm using code runner extension here and what I'll have to do here I'll have to fix it a little because it says no command found python so I'll tell you how to fix it you go to settings and here you'll see code runner, code runner and here code runner edit settings.json so here where python is written I'll make it python 3 I'll make it python 3-u and this should do the trick I'll run it now so it's here now it's giving me my local time 11.34 now what I'm doing here I'm printing hour, minute and seconds in this format so instead of percentage edge, I'll get hour instead of percentage edge, I'll get minute instead of percentage edge, I'll get second this will give me only hour this will give me only minute obviously I'm using strf time and this will give me second I hope you understood this how to get minute, hour, seconds and if you want to know more then click on this link and you'll know more about this it's a very simple thing not a big rocket science I'm going to give you a hint after this, anyone can solve it if you want to listen listen only if you are stuck otherwise you can just listen to the raffle post that's the biggest hint that you should use int because this won't be your integer if you are doing something like greater than less than then greater than less than you won't be able to see with string you won't be able to do it, it will be problematic so you have to convert it into integer so you have to do it like this int off this was a big hint because it was a catch I've done int now it's showing me in integer I'll control z so that you don't get disturbed and if you haven't accessed this playlist yet then do it that's it for now thank you so much for watching this video and I'll see you next time BYE"
+}

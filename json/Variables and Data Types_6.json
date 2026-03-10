@@ -1,0 +1,273 @@
+{
+    "video_title": "Variables and Data Types",
+    "video_number": "6",
+    "chunks": [
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 0.0,
+            "end": 26.8,
+            "text": "Oh wow! You have reached day 6 of 100 days of code That's what I wanted to tell you Today I will tell you what variables are Variables are like containers Like you have containers in your kitchen where you have lentils, flour, rice Variables are like that in Python programming language This analogy fits on variables If I have a container here and in this container is lentils and after that I put rice in this container"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 26.8,
+            "end": 53.8,
+            "text": "So I basically changed the content of this container On the other hand, if I bring another container and I put water in this container and after that I put milk in this container So I can change the content of this container This is also the same thing in Python You keep making containers and you keep storing data in them This data is stored in memory It is stored in RAM What is the data type? Like if there is a container"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 53.8,
+            "end": 89.8,
+            "text": "it can contain liquids, solids, lentils, sugar It can be something that is not edible Like we have a lot of things like a cleaning liquid It is not edible So there are different types of everything Like this, there are different types in Python There are data types Let's go to the computer screen and see what are the data types exactly and how they work Let's get started So what exactly is a variable?"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 89.8,
+            "end": 115.8,
+            "text": "Let's understand this first Variable is like a container as I have already told you But what kind of container is this? This container is stored in memory If you find all these things confusing then you can come here to main.py and see what I am doing here and you will know how to make a variable in Python and why it is important to make a variable in Python If I write a is equal to 1"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 115.8,
+            "end": 142.8,
+            "text": "then I need to do this much and I have done print a So basically I am saying that in memory, in RAM in my computer's RAM store 1 that is, store 1 in the actual memory and where the store is give that address to a Now this will sound a bit complex but by writing a is equal to 1 whenever I use a that is, whenever I want to refer the value inside it"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 142.8,
+            "end": 167.8,
+            "text": "I will print it I remember a is equal to 1 I shouldn't do print1 directly why should I run this program? How about this? If I do this then you have made a program to save a number A is your number and it is being printed So a is equal to this this number is stored in a and by printing a, it is printed Can I do something like this? b is equal to Harry"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 167.8,
+            "end": 193.8,
+            "text": "The answer is yes I can do this But if I run it I will only get this number printed and if I print b then you will see that I will get this Harry printed which is great because this is a different data type and this is a different data type Now you will say that when you wrote 1, 2, 3, 4, 4 in Harry then you didn't write double quotes but when you wrote Harry, why didn't you write like this? You didn't write like this because you will get an error"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 193.8,
+            "end": 219.8,
+            "text": "Now why will there be an error? You will say that I could have written Harry directly but we have to write double quotes We always represent a string data type so that if you ever do this maybe someone said that Harry is equal to 9 now someone says b is equal to Harry Now how will he know if you want to print Harry string or 9 If I run this program then I will get 9 printed"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 219.8,
+            "end": 247.8,
+            "text": "You can see that 9 is printed So you might want to print Harry literally but print 9 is done That's why there are some rules in Python I will erase this now If I write b is equal to double quote Harry then everything will be printed in double quotes as you can see here Now I will tell you what I have written for you So what is a variable? A variable is like a container that holds data A container that holds data Very similar to how our containers in kitchen hold sugar"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 247.8,
+            "end": 274.8,
+            "text": "Like in your kitchen, salt, sugar, salt, etc are used to hold boxes Creating a variable is just like creating a placeholder in memory Here I have shown you 4 types of variables These are 4 different types of variables Meaning they are different For example, you are a dog and an ant are also a type of animal"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 274.8,
+            "end": 299.8,
+            "text": "but we are all different types of animals Similarly, a is equal to 1 b is equal to 2 c is equal to Harry and d is equal to Harry You are watching this video on 1x If I write a is equal to 1 then an integer is stored in a b is equal to true then a Boolean is stored in b c is equal to Harry and d is equal to none"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 299.8,
+            "end": 325.8,
+            "text": "So we have a variable of none type So there are 4 different types of data What is data type? And why do we need data type? I have told you that we need data type So that we can store different types of values in memory Data type specifies the type of value that a variable can hold"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 325.8,
+            "end": 351.8,
+            "text": "This is required in programming to perform operations For example, if I write here print a plus b Will Harry add an integer in it? You see an error here It says that one is your integer and the other is your string So how will you add an integer in it? Even if I make this number smaller How will you add an integer in 123? What do you want? What is your plan?"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 351.8,
+            "end": 378.8,
+            "text": "Python is saying that what? And we are telling Python that we want to concatenate Python will say that you want to concatenate and you are adding a plus How will I know that you don't want to concatenate So that's why we do this When we do a plus b, we need two similar data types So I will make a variable called a1 and write 9"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 378.8,
+            "end": 404.8,
+            "text": "If I write a plus a1, then this operation will perform well And you see here it will write 132 So this was very simple You will know But we need data type so that we can perform various operations Without causing an error In Python we can print the type of operator using type function And suppose a variable is made And I want to know what is its type So I can know here like this"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 404.8,
+            "end": 433.8,
+            "text": "I can say the type of a is And here I can write a comma Type of a Ok, so I have closed its bracket of type of a And I have closed the bracket of print of this opening parenthesis If I run this, you see The type of a is class int So a is an integer Let's see if we can do this with b or not"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 433.8,
+            "end": 458.8,
+            "text": "I will run it And you see here type of b is class str And I will do the same thing here Type of c is And here you see what type c will be There is nothing like c What type will be? I will see a1 Or I will do one thing I will make c Why not I make c Why not I make all these variables directly at once Ok, so all the branches are finished"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 458.8,
+            "end": 484.8,
+            "text": "ABCD All four are available with me Now if I run this Type of c is will come to me And here a1 is not defined What happened? Print a plus a1 is written No problem, I will define a1 Because I have to give this program to you Your understanding is also important So here you see a is equal to 1 1, 2, 10 Type of a is int Type of b is bold Type of c is string Ok, these three types have been printed"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 484.8,
+            "end": 509.8,
+            "text": "So it's very good The story up to here is absolutely understood Now in Python there are some built-in data types I will tell you this The first built-in data type is We have a number Which I have told you int float complex If this a is equal to I will do 1.1 You saw that type of a was showing int If I do 1.1 Then this type of a will show float"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 509.8,
+            "end": 535.8,
+            "text": "And if I write this in this way I write If it is 8 plus 2i Then this is a complex number Actually to make this complex number I have to do something like this I will do 8,2 And as soon as I do this Then a complex number will be made And you see here that 8 plus 2j The complex number is made Ok, if you don't know about complex numbers That's totally fine"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 535.8,
+            "end": 561.8,
+            "text": "I don't expect you to know complex numbers But I just wanted to tell you That you can make complex numbers in Python These are real part and imaginary part numbers If you have read complex numbers in class 12 Good for you If you have not read complex numbers in class 11 You can do it in class 12 There are different slabs of different boards So it is ok In class 12 or 11 Anyways Class complex is shown here"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 561.8,
+            "end": 587.8,
+            "text": "I just wanted to show you That this complex number is made It can be integer type Floating point number It can be complex type Along with that, if we talk about string Hello world is enclosed in double code Python programming is enclosed in double code These are all strings Then if I talk about boolean data These can be true or false Now why we want to use this Suppose you write a function"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 587.8,
+            "end": 613.8,
+            "text": "And you want to return That you can drive or not So if you don't know about function Suppose I want to tell you That you can drive or not So you can give me A small information Yes or no These booleans Do the same You don't need to say directly That I can drive You don't need to give so much information"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 613.8,
+            "end": 639.8,
+            "text": "You can say yes or no True or false Like string has many information H, R, R, Y, many more But if you want to tell me That you can drive or not You can say yes or no And you should be good So these are boolean data types What we use When we will use We will see in the coming time Then there is sequence data"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 639.8,
+            "end": 665.8,
+            "text": "List and tuple We don't need to go into complex I just want to tell you That list and tuple exist List is an ordered collection Of data types and we will read it So I won't tell you here If you want to know about list Be patient I will tell you about list What is list? List is basically Collection of different data elements"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 665.8,
+            "end": 691.8,
+            "text": "Which can be of different data types Like integer, float List is put in one list So list is basically List of items Which can be of different data types I won't tell you about list And we can change list What is tuple? It's exactly the same thing Except that they are immutable Immutable means They can't be changed"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 691.8,
+            "end": 717.8,
+            "text": "Now people confuse Mutable and immutable Like many people say From my experience Many people say We are unable to remember That we can change mutable or immutable I will tell you how to remember Let's say You have read Mutation Mutation means Changes"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 717.8,
+            "end": 743.8,
+            "text": "Like in a theory A human had a tail And then mutations And human tail disappeared This is how it is said I am not teaching you biology I am just telling you But mutation means If you have read genetic algorithm If you have read Biology in class 10 Class 9 Mutation means"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 743.8,
+            "end": 769.8,
+            "text": "Changes Like in a theory Mutation means Changes Immutable means Changes can't be made This is one way to remember You might remember And then you might say I remember I was telling you for those who don't remember Now see here I made a list"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 769.8,
+            "end": 795.8,
+            "text": "List is collection of items Tupel is also the same Except the fact that You can't change it If you change it Tupel will give you an error Now how to change it We will keep it for Tupel's video I won't tell you now Then there is another type of data What is this? Dictionary is not in your house You must know what is Dictionary"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 795.8,
+            "end": 821.8,
+            "text": "Dictionary is collection of Key value pairs You want to see the meaning of Abandon Abandon is a key You want to see the meaning of food Food is a key Food is a key Food is known to everyone Now one more thing You want to see Mutable It will have a value Mutable is written in Dictionary"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 821.8,
+            "end": 847.8,
+            "text": "So key value pairs I can store anything as a key value pair I can store How many marks are there for each Name of the child How many marks are there for him All this information can be stored In which I wanted to tell you Now you come here And see here Age 20 can vote true"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 847.8,
+            "end": 873.8,
+            "text": "It is printed like this Name is Sakshi Age 20 can vote true I will tell you more about Dictionary For now you can understand Dictionary is map data You can map one thing with another Name is Sakshi How many marks Can she vote Is she a good girl or not How is her education How many marks"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 873.8,
+            "end": 899.8,
+            "text": "Discipline Is it discipline or not You understand right All these things are to be put here And Dictionary will be made So tuple list Dictionary I hope you understood Now I want to say one thing Which may blow your mind All the time Your mind will blow Maybe not But you will think in one way"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 899.8,
+            "end": 925.8,
+            "text": "Everything in Python Is an object Everything yes Dictionary is an object If you make a dictionary then it is an object If you make a Boolean then it is an object Integer is an object Integer class object That's why when we printed it We saw Look up Type of A is Class complex class pool"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 925.8,
+            "end": 951.8,
+            "text": "So why class is written It is class object So what is class What are you saying I will tell you everything in upcoming videos When we reach object oriented programming I will tell you everything For now remember this thing That everything is an object in Python Remember this thing And if you remember this thing Then I will remind you But for now forget this thing"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 951.8,
+            "end": 977.8,
+            "text": "It doesn't mean anything I haven't told you this But when we will do a video on classes and objects I will explain everything in Python I will explain this thing For now grasp the concept of data types There are different types of data You should read it very well That's it I hope you enjoyed this video If you haven't accessed Python playlist Then access it Click here and bookmark it"
+        },
+        {
+            "number": "6",
+            "title": "Variables and Data Types",
+            "start": 977.8,
+            "end": 989.8,
+            "text": "And click here and save it That's it for now guys Thank you so much for watching this video And I will see you next time Bye"
+        }
+    ],
+    "full_text": " Oh wow! You have reached day 6 of 100 days of code That's what I wanted to tell you Today I will tell you what variables are Variables are like containers Like you have containers in your kitchen where you have lentils, flour, rice Variables are like that in Python programming language This analogy fits on variables If I have a container here and in this container is lentils and after that I put rice in this container So I basically changed the content of this container On the other hand, if I bring another container and I put water in this container and after that I put milk in this container So I can change the content of this container This is also the same thing in Python You keep making containers and you keep storing data in them This data is stored in memory It is stored in RAM What is the data type? Like if there is a container it can contain liquids, solids, lentils, sugar It can be something that is not edible Like we have a lot of things like a cleaning liquid It is not edible So there are different types of everything Like this, there are different types in Python There are data types Let's go to the computer screen and see what are the data types exactly and how they work Let's get started So what exactly is a variable? Let's understand this first Variable is like a container as I have already told you But what kind of container is this? This container is stored in memory If you find all these things confusing then you can come here to main.py and see what I am doing here and you will know how to make a variable in Python and why it is important to make a variable in Python If I write a is equal to 1 then I need to do this much and I have done print a So basically I am saying that in memory, in RAM in my computer's RAM store 1 that is, store 1 in the actual memory and where the store is give that address to a Now this will sound a bit complex but by writing a is equal to 1 whenever I use a that is, whenever I want to refer the value inside it I will print it I remember a is equal to 1 I shouldn't do print1 directly why should I run this program? How about this? If I do this then you have made a program to save a number A is your number and it is being printed So a is equal to this this number is stored in a and by printing a, it is printed Can I do something like this? b is equal to Harry The answer is yes I can do this But if I run it I will only get this number printed and if I print b then you will see that I will get this Harry printed which is great because this is a different data type and this is a different data type Now you will say that when you wrote 1, 2, 3, 4, 4 in Harry then you didn't write double quotes but when you wrote Harry, why didn't you write like this? You didn't write like this because you will get an error Now why will there be an error? You will say that I could have written Harry directly but we have to write double quotes We always represent a string data type so that if you ever do this maybe someone said that Harry is equal to 9 now someone says b is equal to Harry Now how will he know if you want to print Harry string or 9 If I run this program then I will get 9 printed You can see that 9 is printed So you might want to print Harry literally but print 9 is done That's why there are some rules in Python I will erase this now If I write b is equal to double quote Harry then everything will be printed in double quotes as you can see here Now I will tell you what I have written for you So what is a variable? A variable is like a container that holds data A container that holds data Very similar to how our containers in kitchen hold sugar Like in your kitchen, salt, sugar, salt, etc are used to hold boxes Creating a variable is just like creating a placeholder in memory Here I have shown you 4 types of variables These are 4 different types of variables Meaning they are different For example, you are a dog and an ant are also a type of animal but we are all different types of animals Similarly, a is equal to 1 b is equal to 2 c is equal to Harry and d is equal to Harry You are watching this video on 1x If I write a is equal to 1 then an integer is stored in a b is equal to true then a Boolean is stored in b c is equal to Harry and d is equal to none So we have a variable of none type So there are 4 different types of data What is data type? And why do we need data type? I have told you that we need data type So that we can store different types of values in memory Data type specifies the type of value that a variable can hold This is required in programming to perform operations For example, if I write here print a plus b Will Harry add an integer in it? You see an error here It says that one is your integer and the other is your string So how will you add an integer in it? Even if I make this number smaller How will you add an integer in 123? What do you want? What is your plan? Python is saying that what? And we are telling Python that we want to concatenate Python will say that you want to concatenate and you are adding a plus How will I know that you don't want to concatenate So that's why we do this When we do a plus b, we need two similar data types So I will make a variable called a1 and write 9 If I write a plus a1, then this operation will perform well And you see here it will write 132 So this was very simple You will know But we need data type so that we can perform various operations Without causing an error In Python we can print the type of operator using type function And suppose a variable is made And I want to know what is its type So I can know here like this I can say the type of a is And here I can write a comma Type of a Ok, so I have closed its bracket of type of a And I have closed the bracket of print of this opening parenthesis If I run this, you see The type of a is class int So a is an integer Let's see if we can do this with b or not I will run it And you see here type of b is class str And I will do the same thing here Type of c is And here you see what type c will be There is nothing like c What type will be? I will see a1 Or I will do one thing I will make c Why not I make c Why not I make all these variables directly at once Ok, so all the branches are finished ABCD All four are available with me Now if I run this Type of c is will come to me And here a1 is not defined What happened? Print a plus a1 is written No problem, I will define a1 Because I have to give this program to you Your understanding is also important So here you see a is equal to 1 1, 2, 10 Type of a is int Type of b is bold Type of c is string Ok, these three types have been printed So it's very good The story up to here is absolutely understood Now in Python there are some built-in data types I will tell you this The first built-in data type is We have a number Which I have told you int float complex If this a is equal to I will do 1.1 You saw that type of a was showing int If I do 1.1 Then this type of a will show float And if I write this in this way I write If it is 8 plus 2i Then this is a complex number Actually to make this complex number I have to do something like this I will do 8,2 And as soon as I do this Then a complex number will be made And you see here that 8 plus 2j The complex number is made Ok, if you don't know about complex numbers That's totally fine I don't expect you to know complex numbers But I just wanted to tell you That you can make complex numbers in Python These are real part and imaginary part numbers If you have read complex numbers in class 12 Good for you If you have not read complex numbers in class 11 You can do it in class 12 There are different slabs of different boards So it is ok In class 12 or 11 Anyways Class complex is shown here I just wanted to show you That this complex number is made It can be integer type Floating point number It can be complex type Along with that, if we talk about string Hello world is enclosed in double code Python programming is enclosed in double code These are all strings Then if I talk about boolean data These can be true or false Now why we want to use this Suppose you write a function And you want to return That you can drive or not So if you don't know about function Suppose I want to tell you That you can drive or not So you can give me A small information Yes or no These booleans Do the same You don't need to say directly That I can drive You don't need to give so much information You can say yes or no True or false Like string has many information H, R, R, Y, many more But if you want to tell me That you can drive or not You can say yes or no And you should be good So these are boolean data types What we use When we will use We will see in the coming time Then there is sequence data List and tuple We don't need to go into complex I just want to tell you That list and tuple exist List is an ordered collection Of data types and we will read it So I won't tell you here If you want to know about list Be patient I will tell you about list What is list? List is basically Collection of different data elements Which can be of different data types Like integer, float List is put in one list So list is basically List of items Which can be of different data types I won't tell you about list And we can change list What is tuple? It's exactly the same thing Except that they are immutable Immutable means They can't be changed Now people confuse Mutable and immutable Like many people say From my experience Many people say We are unable to remember That we can change mutable or immutable I will tell you how to remember Let's say You have read Mutation Mutation means Changes Like in a theory A human had a tail And then mutations And human tail disappeared This is how it is said I am not teaching you biology I am just telling you But mutation means If you have read genetic algorithm If you have read Biology in class 10 Class 9 Mutation means Changes Like in a theory Mutation means Changes Immutable means Changes can't be made This is one way to remember You might remember And then you might say I remember I was telling you for those who don't remember Now see here I made a list List is collection of items Tupel is also the same Except the fact that You can't change it If you change it Tupel will give you an error Now how to change it We will keep it for Tupel's video I won't tell you now Then there is another type of data What is this? Dictionary is not in your house You must know what is Dictionary Dictionary is collection of Key value pairs You want to see the meaning of Abandon Abandon is a key You want to see the meaning of food Food is a key Food is a key Food is known to everyone Now one more thing You want to see Mutable It will have a value Mutable is written in Dictionary So key value pairs I can store anything as a key value pair I can store How many marks are there for each Name of the child How many marks are there for him All this information can be stored In which I wanted to tell you Now you come here And see here Age 20 can vote true It is printed like this Name is Sakshi Age 20 can vote true I will tell you more about Dictionary For now you can understand Dictionary is map data You can map one thing with another Name is Sakshi How many marks Can she vote Is she a good girl or not How is her education How many marks Discipline Is it discipline or not You understand right All these things are to be put here And Dictionary will be made So tuple list Dictionary I hope you understood Now I want to say one thing Which may blow your mind All the time Your mind will blow Maybe not But you will think in one way Everything in Python Is an object Everything yes Dictionary is an object If you make a dictionary then it is an object If you make a Boolean then it is an object Integer is an object Integer class object That's why when we printed it We saw Look up Type of A is Class complex class pool So why class is written It is class object So what is class What are you saying I will tell you everything in upcoming videos When we reach object oriented programming I will tell you everything For now remember this thing That everything is an object in Python Remember this thing And if you remember this thing Then I will remind you But for now forget this thing It doesn't mean anything I haven't told you this But when we will do a video on classes and objects I will explain everything in Python I will explain this thing For now grasp the concept of data types There are different types of data You should read it very well That's it I hope you enjoyed this video If you haven't accessed Python playlist Then access it Click here and bookmark it And click here and save it That's it for now guys Thank you so much for watching this video And I will see you next time Bye"
+}
