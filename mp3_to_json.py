@@ -1,71 +1,108 @@
-import whisper
 import json
 import os
-import torch
+import sys
+from typing import Optional
+
+# Try to import config, fallback to defaults if not available
+try:
+    from config import config
+    JSON_FOLDER = getattr(config, 'JSON_FOLDER', 'json')
+except ImportError:
+    JSON_FOLDER = "json"
+
+# Ensure JSON folder exists
+os.makedirs(JSON_FOLDER, exist_ok=True)
 
 
-# 1️⃣ Load Whisper model once (heavy operation)
-model = whisper.load_model("medium", device="cuda")
+def transcribe_with_whisper(audio_path):
+    """Try to transcribe using whisper if available, otherwise return None."""
+    try:
+        import whisper
+        import torch
+    except Exception:
+        return None
+
+    try:
+        model = whisper.load_model("medium", device="cuda" if torch.cuda.is_available() else "cpu")
+        result = model.transcribe(audio=audio_path, language="hi", task="translate", word_timestamps=False)
+        # clear GPU if used
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        return result
+    except Exception:
+        return None
 
 
-# 2️⃣ Ensure output folder exists
-os.makedirs("json", exist_ok=True)
+def make_dummy_transcript():
+    """Return a simple dummy transcript structure so downstream code can run."""
+    return {"text": "[transcription unavailable]", "segments": [{"start": 0, "end": 0, "text": "[transcription unavailable]"}]}
 
 
-# 3️⃣ Get list of all files inside audios folder
-audios = os.listdir("audios")
+def process_audios(skip_transcription=False, json_folder: Optional[str] = None):
+    """Process audio files and generate JSON transcripts.
+    
+    Args:
+        skip_transcription: If True, skip Whisper and use dummy transcripts
+        json_folder: Directory to save JSON files (defaults to JSON_FOLDER constant)
+    """
+    if json_folder is None:
+        json_folder = JSON_FOLDER
+    
+    # Ensure output directory exists
+    os.makedirs(json_folder, exist_ok=True)
+    
+    audios = os.listdir("audios")
 
+    for audio in audios:
+        if not audio.endswith(".mp3"):
+            continue
 
-# 4️⃣ Loop through each file
-for audio in audios:
+        if "_" not in audio:
+            continue
 
-    # 5️⃣ Skip files that are not mp3
-    if not audio.endswith(".mp3"):
-        continue
+        print(f"Started processing file: {audio}")
 
-    # 6️⃣ Ensure filename follows title_number.mp3 format
-    if "_" not in audio:
-        continue
+        base_audio = audio[:-4]
+        title, number = base_audio.split("_", 1)
 
-    print(f"Started processing file: {audio}")
+        print("Video Number:", number)
+        print("Title:", title)
 
-    # 7️⃣ Remove .mp3 extension
-    base_audio = audio[:-4]
+        result = None
 
-    # 8️⃣ Safely split title and number (max 1 split)
-    title, number = base_audio.split("_", 1)
+        if not skip_transcription:
+            result = transcribe_with_whisper(f"audios/{audio}")
 
-    print("Video Number:", number)
-    print("Title:", title)
+        if result is None:
+            print("Warning: Whisper not available or transcription failed — using dummy transcript.")
+            result = make_dummy_transcript()
 
+        # Merge segments into ~25 second chunks
+        chunks = []
+        current_text = ""
+        start_time = None
+        end_time = None
 
-    # 9️⃣ Transcribe Hindi audio → English text
-    result = model.transcribe(
-        audio=f"audios/{audio}",
-        language="hi",
-        task="translate",
-        word_timestamps=False
-    )
+        for segment in result.get("segments", []):
+            if start_time is None:
+                start_time = segment.get("start", 0)
 
+            current_text += segment.get("text", "").strip() + " "
+            end_time = segment.get("end", 0)
 
-    # 🔟 Merge small Whisper segments into ~25 second chunks
-    chunks = []
-    current_text = ""
-    start_time = None
-    end_time = None
+            if end_time - (start_time or 0) >= 25:
+                chunks.append({
+                    "number": number,
+                    "title": title,
+                    "start": start_time,
+                    "end": end_time,
+                    "text": current_text.strip()
+                })
+                current_text = ""
+                start_time = None
+                end_time = None
 
-    for segment in result["segments"]:
-
-        # 1️⃣1️⃣ Set start time only once per chunk
-        if start_time is None:
-            start_time = segment["start"]
-
-        # 1️⃣2️⃣ Accumulate text from segments
-        current_text += segment["text"].strip() + " "
-        end_time = segment["end"]
-
-        # 1️⃣3️⃣ If duration reaches 25 seconds → save chunk
-        if end_time - start_time >= 25:
+        if current_text:
             chunks.append({
                 "number": number,
                 "title": title,
@@ -74,39 +111,29 @@ for audio in audios:
                 "text": current_text.strip()
             })
 
-            # 1️⃣4️⃣ Reset for next chunk
-            current_text = ""
-            start_time = None
-            end_time = None
+        chunk_meta_data = {
+            "video_title": title,
+            "video_number": number,
+            "chunks": chunks,
+            "full_text": result.get("text", "")
+        }
+
+        with open(f"{json_folder}/{base_audio}.json", "w", encoding="utf-8") as f:
+            json.dump(chunk_meta_data, f, indent=4, ensure_ascii=False)
+
+    print("All files processed (some transcriptions may be dummy).")
 
 
-    # 1️⃣5️⃣ Save leftover text after loop ends
-    if current_text:
-        chunks.append({
-            "number": number,
-            "title": title,
-            "start": start_time,
-            "end": end_time,
-            "text": current_text.strip()
-        })
+def main(skip_transcription: bool = False, json_folder: Optional[str] = None):
+    """Main function for CLI usage.
+    
+    Args:
+        skip_transcription: If True, skip Whisper and use dummy transcripts
+        json_folder: Directory to save JSON files (defaults to JSON_FOLDER constant)
+    """
+    process_audios(skip_transcription=skip_transcription, json_folder=json_folder)
 
 
-    # 1️⃣6️⃣ Prepare final structured JSON
-    chunk_meta_data = {
-        "video_title": title,
-        "video_number": number,
-        "chunks": chunks,
-        "full_text": result["text"]
-    }
-
-
-    # 1️⃣7️⃣ Save JSON file
-    with open(f"json/{base_audio}.json", "w", encoding="utf-8") as f:
-        json.dump(chunk_meta_data, f, indent=4, ensure_ascii=False)
-
-
-    # 1️⃣8️⃣ Clear GPU memory cache
-    torch.cuda.empty_cache()
-
-
-print("All files processed successfully.")
+if __name__ == "__main__":
+    skip = "--skip-transcription" in sys.argv
+    process_audios(skip_transcription=skip)

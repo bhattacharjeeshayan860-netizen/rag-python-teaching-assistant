@@ -1,19 +1,17 @@
-import requests
 import joblib
 import numpy as np
 import pandas as pd
 from sklearn.metrics.pairwise import cosine_similarity
+from typing import List
+
+from adapters.embedding_provider import EmbeddingProvider
+from adapters.llm_provider import LLMProvider
+from config import config
 
 
 # ==============================
 # Configuration
 # ==============================
-
-EMBED_MODEL = "bge-m3"
-LLM_MODEL = "llama3.1:8b"
-
-EMBED_URL = "http://localhost:11434/api/embed"
-GEN_URL = "http://localhost:11434/api/generate"
 
 TOP_K = 3
 
@@ -22,49 +20,36 @@ TOP_K = 3
 # Embedding Function
 # ==============================
 
-def create_embedding(text_list):
+def create_embedding(text_list: List[str], embedding_provider: EmbeddingProvider) -> List[List[float]]:
     """
-    Generate embeddings for a list of texts using Ollama.
+    Generate embeddings for a list of texts using the embedding provider.
 
     Args:
-        text_list (list[str]): List of texts
+        text_list: List of texts
+        embedding_provider: Provider for generating embeddings
 
     Returns:
-        list: Embedding vectors
+        List of embedding vectors
     """
-
-    response = requests.post(
-        EMBED_URL,
-        json={
-            "model": EMBED_MODEL,
-            "input": text_list
-        }
-    )
-
-    response.raise_for_status()
-    return response.json()["embeddings"]
+    return embedding_provider.embed(text_list)
 
 
 # ==============================
 # LLM Inference
 # ==============================
 
-def run_inference(prompt):
+def run_inference(prompt: str, llm_provider: LLMProvider) -> str:
     """
     Send prompt to the LLM and return the generated response.
+    
+    Args:
+        prompt: Input text prompt
+        llm_provider: Provider for text generation
+        
+    Returns:
+        Generated text response
     """
-
-    response = requests.post(
-        GEN_URL,
-        json={
-            "model": LLM_MODEL,
-            "prompt": prompt,
-            "stream": False
-        }
-    )
-
-    response.raise_for_status()
-    return response.json()["response"]
+    return llm_provider.generate(prompt)
 
 
 # ==============================
@@ -172,34 +157,55 @@ Explanation:
 # ==============================
 
 def main():
+    # Initialize providers with config
+    embedding_provider = EmbeddingProvider(
+        base_url=config.EMBED_URL,
+        model_name=config.MODEL_NAME,
+        dimension=config.EMBEDDING_DIMENSION,
+        max_retries=config.MAX_RETRIES,
+        backoff_factor=config.BACKOFF_FACTOR,
+        timeout=config.REQUEST_TIMEOUT,
+    )
+    
+    llm_provider = LLMProvider(
+        base_url=config.GEN_URL,
+        model_name=config.MODEL_NAME,
+        max_retries=config.MAX_RETRIES,
+        backoff_factor=config.BACKOFF_FACTOR,
+        timeout=config.REQUEST_TIMEOUT,
+    )
+    
+    try:
+        # Load embeddings database
+        df = joblib.load("embeddings.joblib")
 
-    # Load embeddings database
-    df = joblib.load("embeddings.joblib")
+        # User query
+        question = input("Ask a Question: ")
 
-    # User query
-    question = input("Ask a Question: ")
+        # Generate query embedding
+        question_embedding = create_embedding([question], embedding_provider)[0]
 
-    # Generate query embedding
-    question_embedding = create_embedding([question])[0]
+        # Retrieve relevant chunks
+        relevant_chunks = retrieve_context(df, question_embedding)
 
-    # Retrieve relevant chunks
-    relevant_chunks = retrieve_context(df, question_embedding)
+        # Build context
+        context = build_context(relevant_chunks)
 
-    # Build context
-    context = build_context(relevant_chunks)
+        # Create prompt
+        prompt = build_prompt(context, question)
 
-    # Create prompt
-    prompt = build_prompt(context, question)
+        # Run LLM
+        response = run_inference(prompt, llm_provider)
 
-    # Run LLM
-    response = run_inference(prompt)
+        print("\nAnswer:\n")
+        print(response)
 
-    print("\nAnswer:\n")
-    print(response)
-
-    # Save output
-    with open("response.txt", "w", encoding="utf-8") as f:
-        f.write(response)
+        # Save output
+        with open("response.txt", "w", encoding="utf-8") as f:
+            f.write(response)
+    finally:
+        embedding_provider.close()
+        llm_provider.close()
 
 
 

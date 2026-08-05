@@ -1,45 +1,20 @@
 import os
 import json
-import requests
 import pandas as pd
 import joblib
+from typing import List
+
+from adapters.embedding_provider import EmbeddingProvider
+from config import config
 
 
-OLLAMA_URL = "http://localhost:11434/api/embed"
-MODEL_NAME = "bge-m3"
-JSON_FOLDER = "json"
-OUTPUT_FILE = "embeddings.joblib"
-
-
-def create_embeddings(text_list):
-    """
-    Generate embeddings for a list of texts using Ollama.
-
-    Args:
-        text_list (list[str]): List of text chunks.
-
-    Returns:
-        list: List of embeddings.
-    """
-
-    response = requests.post(
-        OLLAMA_URL,
-        json={
-            "model": MODEL_NAME,
-            "input": text_list
-        }
-    )
-
-    response.raise_for_status()
-    return response.json()["embeddings"]
-
-
-def process_json_files(folder_path):
+def process_json_files(folder_path: str, embedding_provider: EmbeddingProvider) -> List[dict]:
     """
     Read JSON files, generate embeddings, and return structured data.
 
     Args:
         folder_path (str): Folder containing JSON lecture chunks.
+        embedding_provider: Provider for generating embeddings
 
     Returns:
         list: List of processed chunk dictionaries.
@@ -59,7 +34,7 @@ def process_json_files(folder_path):
         print(f"Creating embeddings for {json_file}")
 
         texts = [chunk["text"] for chunk in content["chunks"]]
-        embeddings = create_embeddings(texts)
+        embeddings = embedding_provider.embed(texts)
 
         for i, chunk in enumerate(content["chunks"]):
             chunk["embedding"] = embeddings[i]
@@ -78,15 +53,28 @@ def main():
     2. Convert to DataFrame
     3. Save embeddings
     """
+    
+    # Initialize embedding provider with config
+    embedding_provider = EmbeddingProvider(
+        base_url=config.EMBED_URL,
+        model_name=config.MODEL_NAME,
+        dimension=config.EMBEDDING_DIMENSION,
+        max_retries=config.MAX_RETRIES,
+        backoff_factor=config.BACKOFF_FACTOR,
+        timeout=config.REQUEST_TIMEOUT,
+    )
+    
+    try:
+        chunks = process_json_files(config.JSON_FOLDER, embedding_provider)
 
-    chunks = process_json_files(JSON_FOLDER)
+        df = pd.DataFrame.from_records(chunks)
 
-    df = pd.DataFrame.from_records(chunks)
+        joblib.dump(config.EMBEDDINGS_OUTPUT_FILE, df)
 
-    joblib.dump(df, OUTPUT_FILE)
-
-    print(f"\nSaved embeddings to {OUTPUT_FILE}")
-    print(f"Total chunks processed: {len(df)}")
+        print(f"\nSaved embeddings to {config.EMBEDDINGS_OUTPUT_FILE}")
+        print(f"Total chunks processed: {len(df)}")
+    finally:
+        embedding_provider.close()
 
 
 if __name__ == "__main__":

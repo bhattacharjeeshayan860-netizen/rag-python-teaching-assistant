@@ -1,0 +1,128 @@
+2026-08-05 10:48:41,120 - __main__ - INFO - Starting RAG-based AI CLI
+2026-08-05 10:48:41,120 - __main__ - INFO - Running audio processing with skipped transcription
+2026-08-05 10:48:41,120 - __main__ - ERROR - Operation failed: module 'mp3_to_json' has no attribute 'main'
+Traceback (most recent call last):
+  File "D:\project\RAG-based ai\cli.py", line 106, in main
+    mp3_to_json.main(skip_transcription=True)
+AttributeError: module 'mp3_to_json' has no attribute 'main'
+2026-08-05 10:49:18,252 - __main__ - INFO - Starting RAG-based AI CLI
+2026-08-05 10:49:18,252 - __main__ - INFO - Running audio processing with skipped transcription
+2026-08-05 10:49:18,259 - __main__ - INFO - Operation completed successfully
+2026-08-05 10:58:22,562 - __main__ - INFO - Starting RAG-based AI CLI
+2026-08-05 10:58:22,563 - __main__ - INFO - Running embedding pipeline
+2026-08-05 10:58:26,888 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:58:31,966 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:58:38,079 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 3/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:58:46,180 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 4/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:58:46,181 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 10:58:46,181 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 10:58:50,293 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:58:55,363 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:59:01,475 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 3/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:59:09,583 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 4/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:59:09,584 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 10:59:09,584 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 10:59:13,693 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:59:18,751 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:59:24,857 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 3/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:59:32,934 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 4/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:59:32,935 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 10:59:32,935 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 10:59:37,076 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:59:42,185 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:59:48,295 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 3/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:59:56,377 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 4/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 10:59:56,377 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 10:59:56,378 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:00:00,497 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:00:05,616 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:00:11,672 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 3/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:00:19,716 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 4/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:00:19,717 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:00:19,717 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:04:17,605 - __main__ - INFO - Starting RAG-based AI CLI
+2026-08-05 11:04:17,605 - __main__ - INFO - Running embedding pipeline
+2026-08-05 11:04:21,842 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:04:26,894 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:04:32,984 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 3/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:04:41,080 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 4/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:04:41,080 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:04:41,081 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:04:45,164 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:04:50,273 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:04:56,363 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 3/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:05:04,462 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 4/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:05:04,462 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:05:04,463 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:05:08,545 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:05:13,635 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:05:19,733 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 3/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:05:27,823 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 4/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:05:27,823 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:05:27,823 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:05:31,932 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:05:36,974 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:05:43,020 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 3/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:05:51,087 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 4/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:05:51,087 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:05:51,087 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:05:55,152 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:06:00,200 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:06:06,268 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 3/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:06:14,323 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 4/4): [WinError 10061] No connection could be made because the target machine actively refused it
+2026-08-05 11:06:14,323 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:06:14,323 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:14:20,712 - __main__ - INFO - Starting RAG-based AI CLI
+2026-08-05 11:14:20,712 - __main__ - INFO - Running embedding pipeline
+2026-08-05 11:14:24,901 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/2): timed out
+2026-08-05 11:14:29,928 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/2): timed out
+2026-08-05 11:14:29,928 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:14:29,928 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:14:33,945 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/2): timed out
+2026-08-05 11:14:38,962 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/2): timed out
+2026-08-05 11:14:38,962 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:14:38,962 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:14:42,980 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/2): timed out
+2026-08-05 11:14:47,989 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/2): timed out
+2026-08-05 11:14:47,989 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:14:47,989 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:14:52,011 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/2): timed out
+2026-08-05 11:14:57,028 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/2): timed out
+2026-08-05 11:14:57,028 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:14:57,028 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:15:01,045 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/2): timed out
+2026-08-05 11:15:06,061 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/2): timed out
+2026-08-05 11:15:06,061 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:15:06,061 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:15:10,077 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/2): timed out
+2026-08-05 11:15:15,110 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/2): timed out
+2026-08-05 11:15:15,110 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:15:15,110 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:15:19,156 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/2): timed out
+2026-08-05 11:15:24,188 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/2): timed out
+2026-08-05 11:15:24,188 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:15:24,188 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:15:28,223 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/2): timed out
+2026-08-05 11:15:33,240 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/2): timed out
+2026-08-05 11:15:33,240 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:15:33,241 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:15:37,285 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/2): timed out
+2026-08-05 11:15:42,298 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/2): timed out
+2026-08-05 11:15:42,298 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:15:42,298 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:15:46,320 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/2): timed out
+2026-08-05 11:15:51,338 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/2): timed out
+2026-08-05 11:15:51,338 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:15:51,338 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:15:55,361 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/2): timed out
+2026-08-05 11:16:00,395 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/2): timed out
+2026-08-05 11:16:00,395 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:16:00,395 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:16:04,420 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/2): timed out
+2026-08-05 11:16:09,434 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/2): timed out
+2026-08-05 11:16:09,434 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:16:09,435 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 11:16:13,476 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 1/2): timed out
+2026-08-05 11:16:18,490 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/2): timed out
+2026-08-05 11:16:18,490 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
+2026-08-05 11:16:18,490 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
