@@ -1,13 +1,12 @@
+from typing import Any
+
 import joblib
 import numpy as np
-import pandas as pd
 from sklearn.metrics.pairwise import cosine_similarity
-from typing import List
 
 from adapters.embedding_provider import EmbeddingProvider
 from adapters.llm_provider import LLMProvider
 from config import config
-
 
 # ==============================
 # Configuration
@@ -15,12 +14,14 @@ from config import config
 
 TOP_K = 3
 
-
 # ==============================
 # Embedding Function
 # ==============================
 
-def create_embedding(text_list: List[str], embedding_provider: EmbeddingProvider) -> List[List[float]]:
+
+def create_embedding(
+    text_list: list[str], embedding_provider: EmbeddingProvider
+) -> list[list[float]]:
     """
     Generate embeddings for a list of texts using the embedding provider.
 
@@ -38,14 +39,15 @@ def create_embedding(text_list: List[str], embedding_provider: EmbeddingProvider
 # LLM Inference
 # ==============================
 
+
 def run_inference(prompt: str, llm_provider: LLMProvider) -> str:
     """
     Send prompt to the LLM and return the generated response.
-    
+
     Args:
         prompt: Input text prompt
         llm_provider: Provider for text generation
-        
+
     Returns:
         Generated text response
     """
@@ -56,7 +58,8 @@ def run_inference(prompt: str, llm_provider: LLMProvider) -> str:
 # Time Formatting
 # ==============================
 
-def format_timestamp(seconds):
+
+def format_timestamp(seconds: int) -> str:
     """Convert seconds to MM:SS format."""
     minutes = seconds // 60
     seconds = seconds % 60
@@ -67,19 +70,23 @@ def format_timestamp(seconds):
 # Context Retrieval
 # ==============================
 
-def retrieve_context(df, query_embedding):
+
+def retrieve_context(df: Any, query_embedding: list[float]) -> Any:
     """
     Find top relevant chunks using cosine similarity.
     """
 
     embedding_matrix = np.vstack(df["embedding"])
 
-    similarities = cosine_similarity(
-        embedding_matrix,
-        [query_embedding]
-    ).flatten()
+    similarities = cosine_similarity(embedding_matrix, [query_embedding]).flatten()
 
-    top_indices = np.argpartition(similarities, -TOP_K)[-TOP_K:]
+    # Handle cases where df has fewer than TOP_K rows
+    k = min(len(df), TOP_K)
+
+    if k == 0:
+        return df.iloc[0:0]
+
+    top_indices = np.argpartition(similarities, -k)[-k:]
     top_indices = top_indices[np.argsort(similarities[top_indices])[::-1]]
 
     return df.iloc[top_indices]
@@ -89,7 +96,8 @@ def retrieve_context(df, query_embedding):
 # Context Builder
 # ==============================
 
-def build_context(chunks_df):
+
+def build_context(chunks_df: Any) -> str:
     """
     Build formatted lecture context for the prompt.
     """
@@ -97,7 +105,6 @@ def build_context(chunks_df):
     context = ""
 
     for _, row in chunks_df.iterrows():
-
         start_time = format_timestamp(int(row["start"]))
         end_time = format_timestamp(int(row["end"]))
 
@@ -117,15 +124,18 @@ End Time: {end_time}
 # Prompt Builder
 # ==============================
 
-def build_prompt(context, question):
+
+def build_prompt(context: str, question: str) -> str:
     """
     Create the final prompt for the LLM.
     """
 
     return f"""
-You are an AI Teaching Assistant helping students understand Python programming.
+You are an AI Teaching Assistant helping students "
+"understand Python programming.
 
-Your job is to answer the student's question using ONLY the lecture context provided below.
+Your job is to answer the student's question using ONLY the lecture context
+provided below.
 
 Rules:
 1. Use ONLY the lecture context.
@@ -156,7 +166,8 @@ Explanation:
 # Main Pipeline
 # ==============================
 
-def main():
+
+def main() -> None:
     # Initialize providers with config
     embedding_provider = EmbeddingProvider(
         base_url=config.EMBED_URL,
@@ -166,7 +177,7 @@ def main():
         backoff_factor=config.BACKOFF_FACTOR,
         timeout=config.REQUEST_TIMEOUT,
     )
-    
+
     llm_provider = LLMProvider(
         base_url=config.GEN_URL,
         model_name=config.MODEL_NAME,
@@ -174,10 +185,10 @@ def main():
         backoff_factor=config.BACKOFF_FACTOR,
         timeout=config.REQUEST_TIMEOUT,
     )
-    
+
     try:
         # Load embeddings database
-        df = joblib.load("embeddings.joblib")
+        df = joblib.load(config.EMBEDDINGS_OUTPUT_FILE)
 
         # User query
         question = input("Ask a Question: ")
@@ -201,12 +212,11 @@ def main():
         print(response)
 
         # Save output
-        with open("response.txt", "w", encoding="utf-8") as f:
+        with open(config.RESPONSE_FILE, "w", encoding="utf-8") as f:
             f.write(response)
     finally:
         embedding_provider.close()
         llm_provider.close()
-
 
 
 # Entry Point

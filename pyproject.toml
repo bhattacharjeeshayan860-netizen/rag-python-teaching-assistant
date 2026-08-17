@@ -1,0 +1,18 @@
+[tool.ruff]
+line-length = 88
+select = ["E", "F", "I", "UP"]
+ignore = []
+
+[tool.ruff.mccabe]
+max-complexity = 10
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+exclude = ["venv", ".venv", "__pycache__", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"

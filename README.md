@@ -50,17 +50,20 @@ Grounded Answer
 ```
 rag-python-teaching-assistant
 │
-├── json/                     # Lecture transcripts split into chunks
-│   ├── lecture_1.json
-│   ├── lecture_2.json
-│
-├── build_embeddings.py       # Generates embeddings from lecture chunks
-├── rag_inference.py          # Main question-answer pipeline
-│
-├── embeddings.joblib         # Stored embedding database
-├── response.txt              # Last generated response
-│
-├── requirements.txt
+├── adapters/                # LLM and Embedding providers
+├── audios/                  # Transcribed audio files
+├── json/                    # Lecture transcripts (JSON)
+├── logs/                    # Application logs
+├── videos/                  # Source video files
+├── tests/                   # Test suite
+├── app.py                   # FastAPI server
+├── cli.py                   # CLI entry point
+├── config.py                # Configuration management
+├── embedding_pipeline.py    # Embedding generation pipeline
+├── mp3_to_json.py           # Audio to JSON transcription
+├── process_incoming.py     # Processing directory watcher/worker
+├── process_videos_to_mp3.py # Video to Audio conversion
+├── requirements.txt         # Project dependencies
 └── README.md
 ```
 
@@ -185,11 +188,11 @@ ollama pull bge-m3
 
 ## Step 1 — Prepare Lecture Data
 
-Place your lecture chunk files inside the `json/` folder.
+Place your lecture chunk files inside the `json/` folder, or use the CLI to process videos/audio.
 
 Example JSON structure:
 
-```
+```json
 {
   "title": "While Loops in Python",
   "number": 4,
@@ -207,38 +210,31 @@ Example JSON structure:
 
 ## Step 2 — Build the Embedding Database
 
-Run the embedding pipeline:
+Run the embedding pipeline via the CLI:
 
-```
-python build_embeddings.py
+```bash
+python cli.py --embed
 ```
 
 This step will:
 
-• read all lecture JSON files  
-• generate embeddings for each chunk  
-• store them in `embeddings.joblib`
+• Read all lecture JSON files from the configured directory  
+• Generate embeddings for each chunk  
+• Store them in the configured embeddings file (e.g., `embeddings.joblib`)
 
 ---
 
 ## Step 3 — Start the Teaching Assistant
 
-Run the inference script:
+You can start the FastAPI server via the CLI:
 
-```
-python rag_inference.py
-```
-
-You will see a prompt like:
-
-```
-Ask a Question:
+```bash
+python cli.py --serve
 ```
 
-Example question:
-
-```
-Ask a Question: What is a while loop?
+Alternatively, you can run the server directly:
+```bash
+uvicorn app:app --reload
 ```
 
 ---

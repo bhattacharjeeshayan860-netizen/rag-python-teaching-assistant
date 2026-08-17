@@ -126,3 +126,12 @@ AttributeError: module 'mp3_to_json' has no attribute 'main'
 2026-08-05 11:16:18,490 - adapters.embedding_provider - WARNING - Embedding request failed (attempt 2/2): timed out
 2026-08-05 11:16:18,490 - adapters.embedding_provider - ERROR - All embedding attempts failed, falling back to deterministic embeddings
 2026-08-05 11:16:18,490 - adapters.embedding_provider - INFO - Using deterministic dummy embeddings for 1 texts
+2026-08-05 20:39:05,402 - cli - INFO - Starting RAG-based AI CLI
+2026-08-05 20:39:05,404 - cli - INFO - Starting FastAPI server
+2026-08-05 20:39:05,534 - fastapi_app - INFO - Initializing providers...
+2026-08-05 20:43:24,297 - cli - INFO - Starting RAG-based AI CLI
+2026-08-05 20:43:24,298 - cli - INFO - Starting FastAPI server
+2026-08-05 20:43:24,429 - fastapi_app - INFO - Initializing providers...
+2026-08-05 20:47:26,409 - cli - INFO - Starting RAG-based AI CLI
+2026-08-05 20:47:26,412 - cli - INFO - Starting FastAPI server
+2026-08-05 20:47:26,571 - fastapi_app - INFO - Initializing providers...

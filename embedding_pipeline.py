@@ -1,14 +1,24 @@
-import os
 import json
-import pandas as pd
+import logging
+import os
+from typing import Any
+
 import joblib
-from typing import List
+import pandas as pd
 
 from adapters.embedding_provider import EmbeddingProvider
 from config import config
 
+# Setup logging
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
+)
+logger = logging.getLogger(__name__)
 
-def process_json_files(folder_path: str, embedding_provider: EmbeddingProvider) -> List[dict]:
+
+def process_json_files(
+    folder_path: str, embedding_provider: EmbeddingProvider
+) -> list[dict[str, Any]]:
     """
     Read JSON files, generate embeddings, and return structured data.
 
@@ -23,37 +33,78 @@ def process_json_files(folder_path: str, embedding_provider: EmbeddingProvider) 
     all_chunks = []
     chunk_id = 0
 
-    json_files = os.listdir(folder_path)
+    if not os.path.exists(folder_path):
+        logger.error(f"Folder path does not exist: {folder_path}")
+        return []
+
+    json_files = [f for f in os.listdir(folder_path) if f.endswith(".json")]
+
+    if not json_files:
+        logger.warning(f"No JSON files found in {folder_path}")
+        return []
 
     for json_file in json_files:
         file_path = os.path.join(folder_path, json_file)
 
-        with open(file_path, "r", encoding="utf-8") as f:
-            content = json.load(f)
+        try:
+            with open(file_path, encoding="utf-8") as f:
+                content = json.load(f)
+        except json.JSONDecodeError as e:
+            logger.error(f"Failed to decode JSON in {json_file}: {e}")
+            continue
+        except Exception as e:
+            logger.error(f"Failed to read {json_file}: {e}")
+            continue
 
-        print(f"Creating embeddings for {json_file}")
+        if "chunks" not in content:
+            logger.error(f"Missing 'chunks' key in {json_file}")
+            continue
 
-        texts = [chunk["text"] for chunk in content["chunks"]]
-        embeddings = embedding_provider.embed(texts)
+        logger.info(f"Creating embeddings for {json_file}")
 
-        for i, chunk in enumerate(content["chunks"]):
-            chunk["embedding"] = embeddings[i]
-            chunk["chunk_id"] = chunk_id
+        try:
+            texts = []
+            for i, chunk in enumerate(content["chunks"]):
+                if "text" not in chunk:
+                    logger.error(f"Missing 'text' key in chunk {i} of {json_file}")
+                    continue
+                texts.append(chunk["text"])
 
-            all_chunks.append(chunk)
-            chunk_id += 1
+            if not texts:
+                logger.warning(f"No valid text chunks found in {json_file}")
+                continue
+
+            embeddings = embedding_provider.embed(texts)
+
+            valid_texts_count = 0
+            for i, chunk in enumerate(content["chunks"]):
+                if "text" not in chunk:
+                    continue
+
+                chunk["embedding"] = embeddings[valid_texts_count]
+                chunk["chunk_id"] = chunk_id
+                chunk["video_title"] = content.get("video_title", "Unknown Title")
+                chunk["video_number"] = content.get("video_number", 0)
+
+                all_chunks.append(chunk)
+                chunk_id += 1
+                valid_texts_count += 1
+
+        except Exception as e:
+            logger.error(f"Error processing {json_file}: {e}")
+            continue
 
     return all_chunks
 
 
-def main():
+def main() -> None:
     """
     Main pipeline:
     1. Process JSON files
     2. Convert to DataFrame
     3. Save embeddings
     """
-    
+
     # Initialize embedding provider with config
     embedding_provider = EmbeddingProvider(
         base_url=config.EMBED_URL,
@@ -63,16 +114,24 @@ def main():
         backoff_factor=config.BACKOFF_FACTOR,
         timeout=config.REQUEST_TIMEOUT,
     )
-    
+
     try:
         chunks = process_json_files(config.JSON_FOLDER, embedding_provider)
+
+        if not chunks:
+            logger.warning(
+                "No chunks were processed. Embedding database will not be updated."
+            )
+            return
 
         df = pd.DataFrame.from_records(chunks)
 
         joblib.dump(config.EMBEDDINGS_OUTPUT_FILE, df)
 
-        print(f"\nSaved embeddings to {config.EMBEDDINGS_OUTPUT_FILE}")
-        print(f"Total chunks processed: {len(df)}")
+        logger.info(f"Saved embeddings to {config.EMBEDDINGS_OUTPUT_FILE}")
+        logger.info(f"Total chunks processed: {len(df)}")
+    except Exception as e:
+        logger.error(f"Error in embedding pipeline: {e}")
     finally:
         embedding_provider.close()
 

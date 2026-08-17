@@ -1,10 +1,11 @@
 """
 Embedding provider adapter with retry logic and deterministic fallback.
 """
+
 import hashlib
 import logging
 import time
-from typing import List, Optional
+from typing import Any, cast
 
 import httpx
 import numpy as np
@@ -32,13 +33,13 @@ class EmbeddingProvider:
         self.timeout = timeout
         self.client = httpx.Client(timeout=timeout)
 
-    def embed(self, texts: List[str]) -> List[List[float]]:
+    def embed(self, texts: list[str]) -> list[list[float]]:
         """
         Generate embeddings for a list of texts.
-        
+
         Args:
             texts: List of text strings to embed
-            
+
         Returns:
             List of embedding vectors (list of floats)
         """
@@ -52,48 +53,48 @@ class EmbeddingProvider:
                     f"Attempting to get embeddings from {self.base_url} "
                     f"(attempt {attempt + 1}/{self.max_retries + 1})"
                 )
-                
+
                 response = self.client.post(
-                    self.base_url,
-                    json={
-                        "model": self.model_name,
-                        "input": texts
-                    }
+                    self.base_url, json={"model": self.model_name, "input": texts}
                 )
                 response.raise_for_status()
-                
+
                 result = response.json()
                 embeddings = result.get("embeddings")
-                
-                if embeddings is not None and len(embeddings) == len(texts):
+
+                if isinstance(embeddings, list) and len(embeddings) == len(texts):
                     logger.info(f"Successfully got embeddings for {len(texts)} texts")
-                    return embeddings
+                    return cast(list[list[float]], embeddings)
                 else:
                     logger.warning(
                         f"Unexpected response format from embedding service: {result}"
                     )
-                    
+
             except Exception as e:
                 logger.warning(
-                    f"Embedding request failed (attempt {attempt + 1}/{self.max_retries + 1}): {e}"
+                    f"Embedding request failed (attempt "
+                    f"{attempt + 1}/{self.max_retries + 1}): {e}"
                 )
-                
+
                 if attempt < self.max_retries:
                     # Exponential backoff
-                    sleep_time = self.backoff_factor ** attempt
+                    sleep_time = self.backoff_factor**attempt
                     logger.debug(f"Sleeping {sleep_time}s before retry")
                     time.sleep(sleep_time)
                 else:
-                    logger.error("All embedding attempts failed, falling back to deterministic embeddings")
+                    logger.error(
+                        "All embedding attempts failed, "
+                        "falling back to deterministic embeddings"
+                    )
 
         # Fallback to deterministic dummy embeddings
         logger.info(f"Using deterministic dummy embeddings for {len(texts)} texts")
         return [self._dummy_embedding(text) for text in texts]
 
-    def _dummy_embedding(self, text: str) -> List[float]:
+    def _dummy_embedding(self, text: str) -> list[float]:
         """
         Generate deterministic dummy embedding from text using SHA-256 hash.
-        
+
         Algorithm:
         1. Hash text with SHA-256
         2. Convert hash to numeric array
@@ -102,35 +103,35 @@ class EmbeddingProvider:
         """
         # Hash the text
         hash_bytes = hashlib.sha256(text.encode("utf-8")).digest()
-        
+
         # Convert to float32 array
         arr = np.frombuffer(hash_bytes, dtype=np.uint8).astype(np.float32)
-        
+
         # Repeat or trim to desired dimension
         if len(arr) >= self.dimension:
-            emb = arr[:self.dimension]
+            emb = arr[: self.dimension].copy()
         else:
             # Repeat the array to reach desired dimension
             repeats = int(np.ceil(self.dimension / len(arr)))
-            emb = np.tile(arr, repeats)[:self.dimension]
-        
+            emb = np.tile(arr, repeats)[: self.dimension].copy()
+
         # Normalize to unit vector (avoid division by zero)
         norm = np.linalg.norm(emb)
         if norm > 0:
             emb = emb / norm
         else:
             # If all zeros, return a unit vector along first dimension
-            emb = np.zeros(self.dimension)
+            emb = np.zeros(self.dimension, dtype=np.float32)
             emb[0] = 1.0
-            
-        return emb.tolist()
 
-    def close(self):
+        return cast(list[float], emb.tolist())
+
+    def close(self) -> None:
         """Close the HTTP client."""
         self.client.close()
 
-    def __enter__(self):
+    def __enter__(self) -> "EmbeddingProvider":
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
         self.close()
