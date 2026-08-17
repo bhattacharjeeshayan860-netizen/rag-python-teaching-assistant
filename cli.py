@@ -45,7 +45,8 @@ def setup_logging(log_level_str: str = "INFO") -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "RAG-based AI CLI - Process audio, generate embeddings, and serve API"
+            "RAG-based AI CLI - Process audio, "
+            "generate embeddings, and serve API"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
