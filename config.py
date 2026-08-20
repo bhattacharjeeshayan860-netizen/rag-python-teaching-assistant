@@ -21,7 +21,11 @@ class Config:
     # Retry configuration
     MAX_RETRIES = int(os.getenv("MAX_RETRIES", "3"))
     BACKOFF_FACTOR = float(os.getenv("BACKOFF_FACTOR", "2.0"))
-    REQUEST_TIMEOUT = float(os.getenv("REQUEST_TIMEOUT", "10.0"))
+    RETRIEVER_BACKEND = os.getenv("RETRIEVER_BACKEND", "in_memory")
+    FAISS_INDEX_FILE = os.getenv("FAISS_INDEX_FILE", "embeddings.faiss")
+    METADATA_FILE = os.getenv("METADATA_FILE", "metadata.json")
+    RETRIEVAL_TOP_K = int(os.getenv("RETRIEVAL_TOP_K", "3"))
+    SIMILARITY_THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", "0.0"))
 
 
 config = Config()

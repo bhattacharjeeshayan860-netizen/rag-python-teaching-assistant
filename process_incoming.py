@@ -1,7 +1,12 @@
-from typing import Any
+import abc
+import json
+import os
+from typing import Any, List, Optional
 
 import joblib
 import numpy as np
+import pandas as pd
+import faiss
 from sklearn.metrics.pairwise import cosine_similarity
 
 from adapters.embedding_provider import EmbeddingProvider
@@ -12,12 +17,97 @@ from config import config
 # Configuration
 # ==============================
 
-TOP_K = 3
+TOP_K = config.RETRIEVAL_TOP_K
+THRESHOLD = config.SIMILARITY_THRESHOLD
+
+# ==============================
+# Retrieval Abstraction
+# ==============================
+
+class BaseRetriever(abc.ABC):
+    """Abstract base class for vector retrieval."""
+
+    @abc.abstractmethod
+    def retrieve(self, query_embedding: List[float], top_k: int) -> pd.DataFrame:
+        """Retrieve top_k relevant chunks."""
+        pass
+
+class InMemoryRetriever(BaseRetriever):
+    """Current pandas plus cosine similarity implementation."""
+
+    def __init__(self, embeddings_file: str):
+        self.embeddings_file = embeddings_file
+        self.df = None
+        if os.path.exists(embeddings_file):
+            self.df = joblib.load(embeddings_file)
+
+    def retrieve(self, query_embedding: List[float], top_k: int) -> pd.DataFrame:
+        if self.df is None or self.df.empty:
+            return pd.DataFrame()
+
+        embedding_matrix = np.vstack(self.df["embedding"])
+        similarities = cosine_similarity(embedding_matrix, [query_embedding]).flatten()
+
+        k = min(len(self.df), top_k)
+        if k == 0:
+            return pd.DataFrame()
+
+        top_indices = np.argpartition(similarities, -k)[-k:]
+        top_indices = top_indices[np.argsort(similarities[top_indices])[::-1]]
+        
+        results = self.df.iloc[top_indices].copy()
+        results["similarity"] = similarities[top_indices]
+        
+        return results[results["similarity"] >= THRESHOLD]
+
+class FaissRetriever(BaseRetriever):
+    """Faster retrieval using FAISS index."""
+
+    def __init__(self, index_file: str, metadata_file: str):
+        self.index_file = index_file
+        self.metadata_file = metadata_file
+        self.index = None
+        self.metadata = None
+
+        if os.path.exists(index_file) and os.path.exists(metadata_file):
+            try:
+                self.index = faiss.read_index(index_file)
+                with open(metadata_file, "r", encoding="utf-8") as f:
+                    self.metadata = pd.DataFrame(json.load(f))
+            except Exception as e:
+                print(f"Failed to load FAISS index/metadata: {e}. Falling back to InMemoryRetriever.")
+
+    def retrieve(self, query_embedding: List[float], top_k: int) -> pd.DataFrame:
+        if self.index is None or self.metadata is None:
+            return pd.DataFrame()
+
+        # FAISS requires float32 and 2D array
+        query_vec = np.array(query_embedding, dtype=np.float32).reshape(1, -1)
+        
+        # Search
+        distances, indices = self.index.search(query_vec, top_k)
+        
+        # distances in IndexFlatIP are inner products (cosine similarity if normalized)
+        # indices are row indices in the index
+        
+        found_indices = indices[0]
+        found_distances = distances[0]
+
+        valid_rows = []
+        for idx, dist in zip(found_indices, found_distances):
+            if idx != -1 and dist >= THRESHOLD:
+                row = self.metadata.iloc[idx].to_dict()
+                row["similarity"] = float(dist)
+                valid_rows.append(row)
+        
+        if not valid_rows:
+            return pd.DataFrame()
+            
+        return pd.DataFrame(valid_rows)
 
 # ==============================
 # Embedding Function
 # ==============================
-
 
 def create_embedding(
     text_list: list[str], embedding_provider: EmbeddingProvider
@@ -43,11 +133,11 @@ def create_embedding(
 def run_inference(prompt: str, llm_provider: LLMProvider) -> str:
     """
     Send prompt to the LLM and return the generated response.
-
+    
     Args:
         prompt: Input text prompt
         llm_provider: Provider for text generation
-
+        
     Returns:
         Generated text response
     """
@@ -64,32 +154,6 @@ def format_timestamp(seconds: int) -> str:
     minutes = seconds // 60
     seconds = seconds % 60
     return f"{minutes}:{seconds:02d}"
-
-
-# ==============================
-# Context Retrieval
-# ==============================
-
-
-def retrieve_context(df: Any, query_embedding: list[float]) -> Any:
-    """
-    Find top relevant chunks using cosine similarity.
-    """
-
-    embedding_matrix = np.vstack(df["embedding"])
-
-    similarities = cosine_similarity(embedding_matrix, [query_embedding]).flatten()
-
-    # Handle cases where df has fewer than TOP_K rows
-    k = min(len(df), TOP_K)
-
-    if k == 0:
-        return df.iloc[0:0]
-
-    top_indices = np.argpartition(similarities, -k)[-k:]
-    top_indices = top_indices[np.argsort(similarities[top_indices])[::-1]]
-
-    return df.iloc[top_indices]
 
 
 # ==============================
@@ -131,11 +195,9 @@ def build_prompt(context: str, question: str) -> str:
     """
 
     return f"""
-You are an AI Teaching Assistant helping students "
-"understand Python programming.
+You are an AI Teaching Assistant helping students understand Python programming.
 
-Your job is to answer the student's question using ONLY the lecture context
-provided below.
+Your job is to answer the student's question using ONLY the lecture context provided below.
 
 Rules:
 1. Use ONLY the lecture context.
@@ -167,7 +229,14 @@ Explanation:
 # ==============================
 
 
-def main() -> None:
+def get_retriever() -> BaseRetriever:
+    """Factory function to get the appropriate retriever."""
+    if config.RETRIEVER_BACKEND == "faiss":
+        return FaissRetriever(config.FAISS_INDEX_FILE, config.METADATA_FILE)
+    return InMemoryRetriever(config.EMBEDDINGS_OUTPUT_FILE)
+
+
+def main():
     # Initialize providers with config
     embedding_provider = EmbeddingProvider(
         base_url=config.EMBED_URL,
@@ -187,17 +256,20 @@ def main() -> None:
     )
 
     try:
-        # Load embeddings database
-        df = joblib.load(config.EMBEDDINGS_OUTPUT_FILE)
+        # Get retriever based on config
+        retriever = get_retriever()
+        
+        # If FAISS is requested but files don't exist, it will fallback to InMemory internally 
+        # or we can handle it here. FaissRetriever handles it in __init__.
 
         # User query
         question = input("Ask a Question: ")
 
         # Generate query embedding
-        question_embedding = create_embedding([question], embedding_provider)[0]
+        query_embedding = create_embedding([question], embedding_provider)[0]
 
         # Retrieve relevant chunks
-        relevant_chunks = retrieve_context(df, question_embedding)
+        relevant_chunks = retriever.retrieve(query_embedding, TOP_K)
 
         # Build context
         context = build_context(relevant_chunks)

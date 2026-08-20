@@ -5,7 +5,8 @@ from typing import Any
 
 import joblib
 import pandas as pd
-
+import faiss
+import numpy as np
 from adapters.embedding_provider import EmbeddingProvider
 from config import config
 
@@ -126,9 +127,25 @@ def main() -> None:
 
         df = pd.DataFrame.from_records(chunks)
 
+        # Save standard joblib embeddings (fallback)
         joblib.dump(config.EMBEDDINGS_OUTPUT_FILE, df)
 
+        # Save FAISS index and metadata
+        embeddings_matrix = np.array(df["embedding"].tolist()).astype("float32")
+        # Normalize for cosine similarity with IndexFlatIP
+        faiss.normalize_L2(embeddings_matrix)
+        
+        index = faiss.IndexFlatIP(config.EMBEDDING_DIMENSION)
+        index.add(embeddings_matrix)
+        faiss.write_index(index, config.FAISS_INDEX_FILE)
+
+        # Save metadata (excluding full embedding column for efficiency)
+        metadata_df = df.drop(columns=["embedding"])
+        metadata_df.to_json(config.METADATA_FILE, orient="records", indent=4)
+
         logger.info(f"Saved embeddings to {config.EMBEDDINGS_OUTPUT_FILE}")
+        logger.info(f"Saved FAISS index to {config.FAISS_INDEX_FILE}")
+        logger.info(f"Saved metadata to {config.METADATA_FILE}")
         logger.info(f"Total chunks processed: {len(df)}")
     except Exception as e:
         logger.error(f"Error in embedding pipeline: {e}")
