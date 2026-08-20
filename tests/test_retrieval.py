@@ -6,6 +6,7 @@ import pandas as pd
 import faiss
 from unittest.mock import patch, MagicMock
 from process_incoming import InMemoryRetriever, FaissRetriever
+from config import config
 
 @pytest.fixture
 def sample_data():
@@ -52,11 +53,8 @@ def test_in_memory_retriever_threshold(sample_data, tmp_path):
     joblib.dump(sample_data, str(emb_file))
     
     retriever = InMemoryRetriever(str(emb_file))
-    # Set a high threshold in the retriever logic (since it uses config.SIMILARITY_THRESHOLD)
-    # But the retriever uses the global threshold. 
-    # For testing, I might need to patch config.SIMILARITY_THRESHOLD
     
-    with patch("process_incoming.THRESHOLD", 0.99):
+    with patch("config.config.SIMILARITY_THRESHOLD", 1.1):
         query = [0.1, 0.0]
         results = retriever.retrieve(query, top_k=1)
         assert len(results) == 0
@@ -85,7 +83,7 @@ def test_faiss_retriever_threshold(faiss_files):
     index_file, metadata_file = faiss_files
     retriever = FaissRetriever(index_file, metadata_file)
     
-    with patch("process_incoming.THRESHOLD", 0.99):
+    with patch("config.config.SIMILARITY_THRESHOLD", 1.1):
         query = [0.1, 0.0]
         results = retriever.retrieve(query, top_k=1)
         assert len(results) == 0

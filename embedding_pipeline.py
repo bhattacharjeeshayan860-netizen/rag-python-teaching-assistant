@@ -128,7 +128,7 @@ def main() -> None:
         df = pd.DataFrame.from_records(chunks)
 
         # Save standard joblib embeddings (fallback)
-        joblib.dump(config.EMBEDDINGS_OUTPUT_FILE, df)
+        joblib.dump(df, config.EMBEDDINGS_OUTPUT_FILE)
 
         # Save FAISS index and metadata
         embeddings_matrix = np.array(df["embedding"].tolist()).astype("float32")

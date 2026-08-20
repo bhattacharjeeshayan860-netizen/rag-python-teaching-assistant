@@ -99,6 +99,22 @@ embeddings.joblib
 
 ---
 
+## FAISS-based Retrieval (Optional)
+
+For faster similarity search, you can enable the FAISS backend.
+
+1. **Configure**: Set `RETRIEVER_BACKEND=faiss` in your `.env` file.
+2. **Build**: Run the embedding pipeline:
+   ```bash
+   python cli.py --embed
+   ```
+   This generates both the `.joblib` fallback and the FAISS index files.
+3. **Run**: Start the system as usual.
+
+If FAISS files are missing or corrupt, the system will automatically fall back to in-memory retrieval.
+
+---
+
 ## 3. Question Processing
 
 When a user asks a question:

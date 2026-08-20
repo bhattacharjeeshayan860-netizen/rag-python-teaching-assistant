@@ -1,6 +1,7 @@
 import abc
 import json
 import os
+import logging
 from typing import Any, List, Optional
 
 import joblib
@@ -13,12 +14,9 @@ from adapters.embedding_provider import EmbeddingProvider
 from adapters.llm_provider import LLMProvider
 from config import config
 
-# ==============================
-# Configuration
-# ==============================
-
-TOP_K = config.RETRIEVAL_TOP_K
-THRESHOLD = config.SIMILARITY_THRESHOLD
+# Setup logging
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
+logger = logging.getLogger(__name__)
 
 # ==============================
 # Retrieval Abstraction
@@ -58,7 +56,7 @@ class InMemoryRetriever(BaseRetriever):
         results = self.df.iloc[top_indices].copy()
         results["similarity"] = similarities[top_indices]
         
-        return results[results["similarity"] >= THRESHOLD]
+        return results[results["similarity"] >= config.SIMILARITY_THRESHOLD]
 
 class FaissRetriever(BaseRetriever):
     """Faster retrieval using FAISS index."""
@@ -75,7 +73,7 @@ class FaissRetriever(BaseRetriever):
                 with open(metadata_file, "r", encoding="utf-8") as f:
                     self.metadata = pd.DataFrame(json.load(f))
             except Exception as e:
-                print(f"Failed to load FAISS index/metadata: {e}. Falling back to InMemoryRetriever.")
+                logger.error(f"Failed to load FAISS index/metadata: {e}. Falling back to InMemoryRetriever.")
 
     def retrieve(self, query_embedding: List[float], top_k: int) -> pd.DataFrame:
         if self.index is None or self.metadata is None:
@@ -95,7 +93,7 @@ class FaissRetriever(BaseRetriever):
 
         valid_rows = []
         for idx, dist in zip(found_indices, found_distances):
-            if idx != -1 and dist >= THRESHOLD:
+            if idx != -1 and dist >= config.SIMILARITY_THRESHOLD:
                 row = self.metadata.iloc[idx].to_dict()
                 row["similarity"] = float(dist)
                 valid_rows.append(row)
@@ -232,7 +230,11 @@ Explanation:
 def get_retriever() -> BaseRetriever:
     """Factory function to get the appropriate retriever."""
     if config.RETRIEVER_BACKEND == "faiss":
-        return FaissRetriever(config.FAISS_INDEX_FILE, config.METADATA_FILE)
+        retriever = FaissRetriever(config.FAISS_INDEX_FILE, config.METADATA_FILE)
+        if retriever.index is not None and retriever.metadata is not None:
+            return retriever
+        logger.warning("FAISS index or metadata missing/corrupt. Falling back to InMemoryRetriever.")
+    
     return InMemoryRetriever(config.EMBEDDINGS_OUTPUT_FILE)
 
 
@@ -255,6 +257,7 @@ def main():
         timeout=config.REQUEST_TIMEOUT,
     )
 
+
     try:
         # Get retriever based on config
         retriever = get_retriever()
@@ -269,7 +272,7 @@ def main():
         query_embedding = create_embedding([question], embedding_provider)[0]
 
         # Retrieve relevant chunks
-        relevant_chunks = retriever.retrieve(query_embedding, TOP_K)
+        relevant_chunks = retriever.retrieve(query_embedding, config.RETRIEVAL_TOP_K)
 
         # Build context
         context = build_context(relevant_chunks)
