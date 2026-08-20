@@ -6,23 +6,40 @@
 ![Vector DB](https://img.shields.io/badge/vector%20search%20-%20FAISS-orange)
 ![LLM](https://img.shields.io/badge/LLM%20-%20Llama%203.1%20(Local)-purple)
 
-An advanced, production-ready **Retrieval-Augmented Generation (RAG)** system designed to act as an intelligent teaching assistant. By combining semantic search with a local Large Language Model (LLM), this system provides grounded, hallucination-free explanations of Python programming concepts derived strictly from course materials.
+Built by **Shayan Bhattacharjee**.
+
+A local, practical **Retrieval-Augmented Generation (RAG)** project designed to act as an intelligent Python teaching assistant. The system uses semantic search over lecture content and a local LLM to answer student questions using only course material as context. The result is a grounded, beginner-friendly AI tutor that stays close to the source information and avoids unsupported answers.
 
 ---
 
-## 🚀 Key Features
+## 🚀 Why this project?
 
-- **Hybrid Vector Retrieval**: Utilizes **FAISS** (Facebook AI Similarity Search) for high-performance vector indexing, with an intelligent **Pandas-based cosine similarity fallback** for extreme reliability.
-- **Semantic Grounding**: Employs the `bge-m3` embedding model to ensure high-dimensional semantic alignment between student queries and lecture content.
-- **Zero-Hallucination Guardrails**: Implements strict prompt engineering and similarity threshold filtering to ensure the LLM only answers based on the provided context.
-- **Local-First Architecture**: Designed for privacy and cost-efficiency by running the entire pipeline (Embeddings + LLM) locally via **Ollama**.
-- **Semantic Chunking**: Processes lecture transcripts into optimized semantic units, preserving context for fine-grained retrieval.
+This project is a strong example of a real-world AI application that combines:
+
+- semantic retrieval using embeddings
+- vector search for fast context lookup
+- prompt engineering for grounded responses
+- local inference using Ollama
+- a clean API and CLI for experimentation and usage
+
+It is especially useful for learning how RAG systems work in practice without depending on external cloud APIs.
+
+---
+
+## ✨ Key Features
+
+- **Hybrid Retrieval Pipeline**: Uses **FAISS** for fast vector indexing and a reliable **Pandas cosine-similarity fallback** when needed.
+- **Semantic Grounding**: Uses the `bge-m3` embedding model to match student questions with the most relevant lecture chunks.
+- **Low-Hallucination Design**: Filtering and prompt constraints keep answers tied closely to provided source material.
+- **Local-First Deployment**: Runs embedding and generation locally through **Ollama**, keeping the stack private and cost-efficient.
+- **Academic Use Case**: Built specifically for teaching assistance using Python lecture content and timestamps.
+- **Developer-Friendly Structure**: Includes CLI, API, config management, and tests for easier experimentation.
 
 ---
 
 ## 🏗️ System Architecture
 
-The following diagram illustrates the end-to-end data flow from user query to grounded response:
+The following diagram shows the end-to-end flow from a question to a grounded answer:
 
 ```mermaid
 graph TD
@@ -39,35 +56,84 @@ graph TD
 
 ---
 
-## 🛠️ Engineering Trade-offs & Design Decisions
+## 🔍 How the System Works
 
-| Component | Chosen Approach | Advantage | Disadvantage |
-| :--- | :--- | :--- | :--- |
-| **Vector Store** | **FAISS** | Sub-millisecond similarity search; scales to millions of vectors. | Requires managing separate index and metadata files. |
-| **Fallback** | **In-Memory (Pandas)** | Guarantees availability even if index files are corrupted or missing. | Linear search time ($O(n)$); slower for massive datasets. |
-| **Deployment** | **Local (Ollama)** | Complete data privacy; zero API latency/costs. | Requires significant local GPU/CPU resources for optimal speed. |
-| **Similarity** | **Cosine (via IndexFlatIP)** | Robust against varying document lengths; captures semantic intent. | Requires L2 normalization of vectors for accurate results. |
+### 1. Lecture Chunking
+Lecture material is split into chunks with metadata such as:
+
+- lecture title
+- video number
+- text content
+- start and end timestamps
+
+This makes retrieval more precise and improves the quality of the context sent to the model.
+
+### 2. Embedding Generation
+Each chunk is converted into a vector embedding using a semantic embedding model. These vectors capture meaning so similar questions can retrieve similar lecture sections.
+
+### 3. Retrieval
+The user's question is embedded and compared with the stored lecture vectors. The most relevant chunks are selected using cosine similarity or FAISS search.
+
+### 4. Prompt Construction
+The selected chunks are injected into a prompt with strict instructions to answer only from the lecture context.
+
+### 5. Answer Generation
+The LLM produces a beginner-friendly explanation grounded in the retrieved material, with lecture references and timestamps when available.
 
 ---
 
-## 📦 Quick Start
+## 🛠️ Engineering Trade-offs & Design Decisions
+
+| Component | Chosen Approach | Benefit | Trade-off |
+| :--- | :--- | :--- | :--- |
+| **Vector Store** | **FAISS** | Fast similarity search for large data | Requires separate index and metadata files |
+| **Fallback** | **In-Memory Pandas Search** | Works even when index files are missing or corrupted | Slower than FAISS for very large datasets |
+| **Deployment** | **Local (Ollama)** | Privacy, low cost, and offline-friendly setup | Heavier local resource requirements |
+| **Similarity** | **Cosine similarity** | Good for semantic relevance matching | Needs normalized vectors for best results |
+
+---
+
+## 📦 Project Structure
+
+```text
+rag-python-teaching-assistant
+├── adapters/                 # LLM and embedding provider adapters
+├── json/                     # Lecture transcript JSON files
+├── logs/                     # Application logs
+├── tests/                    # Pytest suite for retrieval and pipeline logic
+├── app.py                    # FastAPI server for API-based usage
+├── cli.py                    # Command-line interface for embeddings and serving
+├── config.py                 # Environment-based configuration
+├── embedding_pipeline.py     # Embedding generation and storage pipeline
+├── process_incoming.py       # Retrieval and context construction logic
+├── requirements.txt          # Python dependencies
+├── README.md                 # Project documentation
+├── LICENSE                   # Project license
+└── .env                      # Local environment configuration (optional)
+```
+
+---
+
+## 📥 Quick Start
 
 ### 1. Prerequisites
-- [Python 3.9+](https://www.python.org/)
-- [Ollama](https://ollama.com/) (for local LLM and Embedding execution)
 
-### 2. Installation
+- [Python 3.9+](https://www.python.org/)
+- [Ollama](https://ollama.com/)
+- Basic familiarity with Python and local ML tooling
+
+### 2. Install dependencies
+
 ```bash
-# Clone the repository
 git clone https://github.com/yourusername/rag-python-teaching-assistant.git
 cd rag-python-teaching-assistant
-
-# Install dependencies
 pip install -r requirements.txt
 ```
 
-### 3. Environment Setup
-Create a `.env` file in the root directory:
+### 3. Set up environment variables
+
+Create a `.env` file in the project root:
+
 ```env
 EMBED_URL=http://localhost:11434/api/embeddings
 GEN_URL=http://localhost:11434/api/generate
@@ -79,63 +145,79 @@ METADATA_FILE=metadata.json
 SIMILARITY_THRESHOLD=0.4
 ```
 
-### 4. Build & Run
+### 4. Pull the required models
+
 ```bash
-# 1. Pull required models via Ollama
 ollama pull llama3.1
 ollama pull bge-m3
+```
 
-# 2. Generate the vector database
+### 5. Build the vector database and run
+
+```bash
+# Generate embeddings and index data
 python cli.py --embed
 
-# 3. Start the assistant
+# Start the API/server
 python cli.py --serve
 ```
 
 ---
 
-## 📂 Project Structure
+## ⚙️ Configuration Notes
 
-```text
-rag-python-teaching-assistant
-├── adapters/                # Modular providers for LLM and Embeddings
-├── json/                    # Source lecture transcripts (Semantic Chunks)
-├── tests/                   # Pytest suite for retrieval and pipeline logic
-├── app.py                   # FastAPI implementation for production deployment
-├── cli.py                   # Command-line interface for management
-├── config.py                # Centralized environment configuration
-├── embedding_pipeline.py    # FAISS index & metadata generation logic
-├── process_incoming.py      # Retrieval orchestration & context building
-└── requirements.txt         # Core dependencies (FAISS, Pandas, Scikit-learn)
-```
+You can tune the project behaviour with settings in `.env` or `config.py`:
+
+- **`RETRIEVAL_TOP_K`**: Number of chunks to include in the final prompt
+- **`SIMILARITY_THRESHOLD`**: Minimum similarity requirement for retrieval
+- **`RETRIEVER_BACKEND`**: Switch between `faiss` and `in_memory`
+- **`MODEL_NAME`**: LLM to use through Ollama
+
+Higher values for similarity threshold may improve relevance but can reduce context coverage.
 
 ---
 
-## ⚙️ Configuration & Customization
+## 🧪 Example Usage
 
-You can fine-tune the RAG performance by modifying the `.env` file or `config.py`:
-
-- **`RETRIEVAL_TOP_K`**: Controls the number of context chunks injected into the prompt.
-- **`SIMILARITY_THRESHOLD`**: Adjusts the strictness of retrieval (higher = more relevant, but potentially less info).
-- **`RETRIEVER_BACKEND`**: Toggle between `faiss` and `in_memory`.
-
----
-
-## 🤝 Contributing & License
-
-Contributions are welcome! Please open an issue or submit a pull request for any improvements in retrieval accuracy or system latency.
-
-**License**
-This project is licensed under the **MIT License**.
-```
-
-```bash
-# Example minimal usage in code
+```python
 from process_incoming import get_retriever, create_embedding
+from adapters.embedding_provider import EmbeddingProvider
 from config import config
 
+embedding_provider = EmbeddingProvider(
+    base_url=config.EMBED_URL,
+    model_name=config.MODEL_NAME,
+    dimension=config.EMBEDDING_DIMENSION,
+)
+
 retriever = get_retriever()
-query_vec = create_embedding(["How do while loops work?"], embedding_provider)[0]
+query_vec = create_embedding(["How do while loops work in Python?"], embedding_provider)[0]
 context_chunks = retriever.retrieve(query_vec, top_k=3)
+print(context_chunks)
 ```
+
+---
+
+## 🧭 Troubleshooting
+
+- **Ollama not found**: install Ollama and ensure it is running locally.
+- **Embedding or generation fails**: verify model names and local service availability.
+- **No results returned**: check whether the JSON data exists and whether the embedding pipeline has been generated.
+- **FAISS index missing**: the project automatically falls back to in-memory retrieval when possible.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome. If you want to improve the retrieval quality, prompt design, evaluation process, or overall architecture, feel free to open an issue or submit a pull request.
+
+---
+
+## 📜 License
+
+This project is licensed under the **MIT License**.
+
+---
+
+Made with curiosity and care by **Shayan Bhattacharjee**.
 ```
